@@ -60641,7 +60641,7 @@ type ListOptionsContractsResponse struct {
 			// UnderlyingTicker The underlying ticker that the option contract relates to.
 			UnderlyingTicker *string `json:"underlying_ticker,omitempty"`
 
-			// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.
+			// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.
 			UnderlyingType *ListOptionsContracts200ResultsUnderlyingType `json:"underlying_type,omitempty"`
 		} `json:"results,omitempty"`
 
@@ -60740,7 +60740,7 @@ type GetOptionsContractResponse struct {
 			// UnderlyingTicker The underlying ticker that the option contract relates to.
 			UnderlyingTicker *string `json:"underlying_ticker,omitempty"`
 
-			// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.
+			// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.
 			UnderlyingType *GetOptionsContract200ResultsUnderlyingType `json:"underlying_type,omitempty"`
 		} `json:"results,omitempty"`
 
@@ -61301,7 +61301,7 @@ type GetSnapshotsResponse struct {
 
 			// Session Comprehensive trading session metrics, detailing price changes, trading volume, and key price points (open, close, high, low) for the asset within the current trading day. Includes specific changes during early, regular, and late trading periods to enable detailed performance analysis and trend tracking.
 			//
-			// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0.
+			// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks and options snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0. On a weekend or market holiday, options snapshots return the values from the last trading session.
 			//
 			// During early trading on stocks snapshots, `volume` and `price` track the session as it happens, but `open`, `high`, `low`, `close` and `vwap` are omitted until the regular session opens, as those report official session prices. They appear from the open and remain through late trading.
 			//
@@ -61532,37 +61532,39 @@ type GetOptionsChainResponse struct {
 			// BreakEvenPrice The price of the underlying asset for the contract to break even. For a call, this value is (strike price + premium paid). For a put, this value is (strike price - premium paid).
 			BreakEvenPrice float64 `json:"break_even_price"`
 
-			// Day The most recent daily bar for this contract.
+			// Day The daily bar for this contract in the current trading session.
+			//
+			// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.
 			Day struct {
 				// Change The value of the price change for the contract from the previous trading day.
-				Change float64 `json:"change"`
+				Change *float64 `json:"change,omitempty"`
 
 				// ChangePercent The percent of the price change for the contract from the previous trading day.
-				ChangePercent float64 `json:"change_percent"`
+				ChangePercent *float64 `json:"change_percent,omitempty"`
 
 				// Close The closing price for the contract of the day.
-				Close float64 `json:"close"`
+				Close *float64 `json:"close,omitempty"`
 
 				// High The highest price for the contract of the day.
-				High float64 `json:"high"`
+				High *float64 `json:"high,omitempty"`
 
 				// LastUpdated The nanosecond timestamp of when this information was updated.
 				LastUpdated *int64 `json:"last_updated,omitempty"`
 
 				// Low The lowest price for the contract of the day.
-				Low float64 `json:"low"`
+				Low *float64 `json:"low,omitempty"`
 
 				// Open The open price for the contract of the day.
-				Open float64 `json:"open"`
+				Open *float64 `json:"open,omitempty"`
 
-				// PreviousClose The closing price for the contract of previous trading day.
-				PreviousClose float64 `json:"previous_close"`
+				// PreviousClose The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.
+				PreviousClose *float64 `json:"previous_close,omitempty"`
 
-				// Volume The trading volume for the contract of the day.
-				Volume float64 `json:"volume"`
+				// Volume The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.
+				Volume *float64 `json:"volume,omitempty"`
 
 				// Vwap The trading volume weighted average price for the contract of the day.
-				Vwap float64 `json:"vwap"`
+				Vwap *float64 `json:"vwap,omitempty"`
 			} `json:"day"`
 
 			// Details The details for this contract.
@@ -61733,37 +61735,39 @@ type GetOptionContractResponse struct {
 			// BreakEvenPrice The price of the underlying asset for the contract to break even. For a call, this value is (strike price + premium paid). For a put, this value is (strike price - premium paid).
 			BreakEvenPrice float64 `json:"break_even_price"`
 
-			// Day The most recent daily bar for this contract.
+			// Day The daily bar for this contract in the current trading session.
+			//
+			// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.
 			Day struct {
 				// Change The value of the price change for the contract from the previous trading day.
-				Change float64 `json:"change"`
+				Change *float64 `json:"change,omitempty"`
 
 				// ChangePercent The percent of the price change for the contract from the previous trading day.
-				ChangePercent float64 `json:"change_percent"`
+				ChangePercent *float64 `json:"change_percent,omitempty"`
 
 				// Close The closing price for the contract of the day.
-				Close float64 `json:"close"`
+				Close *float64 `json:"close,omitempty"`
 
 				// High The highest price for the contract of the day.
-				High float64 `json:"high"`
+				High *float64 `json:"high,omitempty"`
 
 				// LastUpdated The nanosecond timestamp of when this information was updated.
 				LastUpdated *int64 `json:"last_updated,omitempty"`
 
 				// Low The lowest price for the contract of the day.
-				Low float64 `json:"low"`
+				Low *float64 `json:"low,omitempty"`
 
 				// Open The open price for the contract of the day.
-				Open float64 `json:"open"`
+				Open *float64 `json:"open,omitempty"`
 
-				// PreviousClose The closing price for the contract of previous trading day.
-				PreviousClose float64 `json:"previous_close"`
+				// PreviousClose The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.
+				PreviousClose *float64 `json:"previous_close,omitempty"`
 
-				// Volume The trading volume for the contract of the day.
-				Volume float64 `json:"volume"`
+				// Volume The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.
+				Volume *float64 `json:"volume,omitempty"`
 
 				// Vwap The trading volume weighted average price for the contract of the day.
-				Vwap float64 `json:"vwap"`
+				Vwap *float64 `json:"vwap,omitempty"`
 			} `json:"day"`
 
 			// Details The details for this contract.
@@ -77138,7 +77142,7 @@ func ParseListOptionsContractsResponse(rsp *http.Response) (*ListOptionsContract
 				// UnderlyingTicker The underlying ticker that the option contract relates to.
 				UnderlyingTicker *string `json:"underlying_ticker,omitempty"`
 
-				// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.
+				// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.
 				UnderlyingType *ListOptionsContracts200ResultsUnderlyingType `json:"underlying_type,omitempty"`
 			} `json:"results,omitempty"`
 
@@ -77240,7 +77244,7 @@ func ParseGetOptionsContractResponse(rsp *http.Response) (*GetOptionsContractRes
 				// UnderlyingTicker The underlying ticker that the option contract relates to.
 				UnderlyingTicker *string `json:"underlying_ticker,omitempty"`
 
-				// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.
+				// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.
 				UnderlyingType *GetOptionsContract200ResultsUnderlyingType `json:"underlying_type,omitempty"`
 			} `json:"results,omitempty"`
 
@@ -77838,7 +77842,7 @@ func ParseGetSnapshotsResponse(rsp *http.Response) (*GetSnapshotsResponse, error
 
 				// Session Comprehensive trading session metrics, detailing price changes, trading volume, and key price points (open, close, high, low) for the asset within the current trading day. Includes specific changes during early, regular, and late trading periods to enable detailed performance analysis and trend tracking.
 				//
-				// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0.
+				// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks and options snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0. On a weekend or market holiday, options snapshots return the values from the last trading session.
 				//
 				// During early trading on stocks snapshots, `volume` and `price` track the session as it happens, but `open`, `high`, `low`, `close` and `vwap` are omitted until the regular session opens, as those report official session prices. They appear from the open and remain through late trading.
 				//
@@ -78068,37 +78072,39 @@ func ParseGetOptionsChainResponse(rsp *http.Response) (*GetOptionsChainResponse,
 				// BreakEvenPrice The price of the underlying asset for the contract to break even. For a call, this value is (strike price + premium paid). For a put, this value is (strike price - premium paid).
 				BreakEvenPrice float64 `json:"break_even_price"`
 
-				// Day The most recent daily bar for this contract.
+				// Day The daily bar for this contract in the current trading session.
+				//
+				// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.
 				Day struct {
 					// Change The value of the price change for the contract from the previous trading day.
-					Change float64 `json:"change"`
+					Change *float64 `json:"change,omitempty"`
 
 					// ChangePercent The percent of the price change for the contract from the previous trading day.
-					ChangePercent float64 `json:"change_percent"`
+					ChangePercent *float64 `json:"change_percent,omitempty"`
 
 					// Close The closing price for the contract of the day.
-					Close float64 `json:"close"`
+					Close *float64 `json:"close,omitempty"`
 
 					// High The highest price for the contract of the day.
-					High float64 `json:"high"`
+					High *float64 `json:"high,omitempty"`
 
 					// LastUpdated The nanosecond timestamp of when this information was updated.
 					LastUpdated *int64 `json:"last_updated,omitempty"`
 
 					// Low The lowest price for the contract of the day.
-					Low float64 `json:"low"`
+					Low *float64 `json:"low,omitempty"`
 
 					// Open The open price for the contract of the day.
-					Open float64 `json:"open"`
+					Open *float64 `json:"open,omitempty"`
 
-					// PreviousClose The closing price for the contract of previous trading day.
-					PreviousClose float64 `json:"previous_close"`
+					// PreviousClose The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.
+					PreviousClose *float64 `json:"previous_close,omitempty"`
 
-					// Volume The trading volume for the contract of the day.
-					Volume float64 `json:"volume"`
+					// Volume The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.
+					Volume *float64 `json:"volume,omitempty"`
 
 					// Vwap The trading volume weighted average price for the contract of the day.
-					Vwap float64 `json:"vwap"`
+					Vwap *float64 `json:"vwap,omitempty"`
 				} `json:"day"`
 
 				// Details The details for this contract.
@@ -78268,37 +78274,39 @@ func ParseGetOptionContractResponse(rsp *http.Response) (*GetOptionContractRespo
 				// BreakEvenPrice The price of the underlying asset for the contract to break even. For a call, this value is (strike price + premium paid). For a put, this value is (strike price - premium paid).
 				BreakEvenPrice float64 `json:"break_even_price"`
 
-				// Day The most recent daily bar for this contract.
+				// Day The daily bar for this contract in the current trading session.
+				//
+				// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.
 				Day struct {
 					// Change The value of the price change for the contract from the previous trading day.
-					Change float64 `json:"change"`
+					Change *float64 `json:"change,omitempty"`
 
 					// ChangePercent The percent of the price change for the contract from the previous trading day.
-					ChangePercent float64 `json:"change_percent"`
+					ChangePercent *float64 `json:"change_percent,omitempty"`
 
 					// Close The closing price for the contract of the day.
-					Close float64 `json:"close"`
+					Close *float64 `json:"close,omitempty"`
 
 					// High The highest price for the contract of the day.
-					High float64 `json:"high"`
+					High *float64 `json:"high,omitempty"`
 
 					// LastUpdated The nanosecond timestamp of when this information was updated.
 					LastUpdated *int64 `json:"last_updated,omitempty"`
 
 					// Low The lowest price for the contract of the day.
-					Low float64 `json:"low"`
+					Low *float64 `json:"low,omitempty"`
 
 					// Open The open price for the contract of the day.
-					Open float64 `json:"open"`
+					Open *float64 `json:"open,omitempty"`
 
-					// PreviousClose The closing price for the contract of previous trading day.
-					PreviousClose float64 `json:"previous_close"`
+					// PreviousClose The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.
+					PreviousClose *float64 `json:"previous_close,omitempty"`
 
-					// Volume The trading volume for the contract of the day.
-					Volume float64 `json:"volume"`
+					// Volume The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.
+					Volume *float64 `json:"volume,omitempty"`
 
 					// Vwap The trading volume weighted average price for the contract of the day.
-					Vwap float64 `json:"vwap"`
+					Vwap *float64 `json:"vwap,omitempty"`
 				} `json:"day"`
 
 				// Details The details for this contract.
