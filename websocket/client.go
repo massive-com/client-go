@@ -28,10 +28,11 @@ const (
 
 // Client defines a client to the Massive WebSocket API.
 type Client struct {
-	apiKey string
-	feed   Feed
-	market Market
-	url    string
+	apiKey     string
+	apiKeyFunc func(ctx context.Context) (string, error)
+	feed       Feed
+	market     Market
+	url        string
 
 	closeCtx    context.Context
 	closeCtxFn  context.CancelFunc
@@ -67,6 +68,7 @@ func New(config Config) (*Client, error) {
 	expBackoff.MaxElapsedTime = time.Hour
 	c := &Client{
 		apiKey:               config.APIKey,
+		apiKeyFunc:           config.APIKeyFunc,
 		feed:                 config.Feed,
 		market:               config.Market,
 		backoff:              expBackoff,
@@ -243,6 +245,11 @@ func newConn(uri string) (*websocket.Conn, error) {
 
 func (c *Client) connect(reconnect bool) func() error {
 	return func() error {
+		apiKey, err := c.resolveAPIKey()
+		if err != nil {
+			return err
+		}
+
 		// dial the server
 		conn, err := newConn(c.url)
 		if err != nil {
@@ -254,7 +261,7 @@ func (c *Client) connect(reconnect bool) func() error {
 		c.wQueue = make(chan json.RawMessage, 1000)
 		auth, err := json.Marshal(models.ControlMessage{
 			Action: models.Auth,
-			Params: c.apiKey,
+			Params: apiKey,
 		})
 		if err != nil {
 			return fmt.Errorf("failed to marshal auth message: %w", err)
@@ -278,6 +285,22 @@ func (c *Client) connect(reconnect bool) func() error {
 
 		return nil
 	}
+}
+
+func (c *Client) resolveAPIKey() (string, error) {
+	if c.apiKeyFunc == nil {
+		return c.apiKey, nil
+	}
+
+	apiKey, err := c.apiKeyFunc(c.closeCtx)
+	if err != nil {
+		return "", fmt.Errorf("failed to get API key: %w", err)
+	}
+	if apiKey == "" {
+		return "", errors.New("failed to get API key: empty key")
+	}
+
+	return apiKey, nil
 }
 
 func (c *Client) reconnect() {

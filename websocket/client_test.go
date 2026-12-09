@@ -1,10 +1,14 @@
 package massivews
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -61,6 +65,117 @@ func TestNew(t *testing.T) {
 	c, err = New(Config{})
 	assert.Nil(t, c)
 	assert.NotNil(t, err)
+
+	apiKeyFunc := func(context.Context) (string, error) { return "test", nil }
+
+	// API key func only
+	c, err = New(Config{
+		APIKeyFunc: apiKeyFunc,
+		Feed:       PolyFeed,
+		Market:     Options,
+	})
+	assert.NotNil(t, c)
+	assert.Nil(t, err)
+
+	// API key and API key func together
+	c, err = New(Config{
+		APIKey:     "test",
+		APIKeyFunc: apiKeyFunc,
+		Feed:       PolyFeed,
+		Market:     Options,
+	})
+	assert.Nil(t, c)
+	assert.NotNil(t, err)
+}
+
+func TestConnectAPIKeyFuncOnEveryConnect(t *testing.T) {
+	// The server records each connection's auth key and drops the first
+	// connection after authenticating it, which forces a reconnect.
+	authKeys := make(chan string, 10)
+	var conns atomic.Int32
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		upgrader := websocket.Upgrader{}
+		c, err := upgrader.Upgrade(w, r, nil)
+		if err != nil {
+			return
+		}
+		defer c.Close()
+
+		first := conns.Add(1) == 1
+		for {
+			mt, msg, err := c.ReadMessage()
+			if err != nil {
+				return
+			}
+			var cm models.ControlMessage
+			_ = json.Unmarshal(msg, &cm)
+			if cm.Action != models.Auth {
+				continue
+			}
+			authKeys <- cm.Params
+			res := []models.ControlMessage{{EventType: models.EventType{EventType: "status"}, Status: "auth_success"}}
+			data, _ := json.Marshal(res)
+			if err := c.WriteMessage(mt, data); err != nil || first {
+				return
+			}
+		}
+	}))
+	defer s.Close()
+
+	u := "ws" + strings.TrimPrefix(s.URL, "http")
+	var calls atomic.Int32
+	c, err := New(Config{
+		APIKeyFunc: func(ctx context.Context) (string, error) {
+			assert.NotNil(t, ctx)
+			return fmt.Sprintf("key-%d", calls.Add(1)), nil
+		},
+		Feed:   Feed(u),
+		Market: Market(""),
+	})
+	assert.NotNil(t, c)
+	assert.Nil(t, err)
+	defer c.Close()
+
+	err = c.Connect()
+	assert.Nil(t, err)
+
+	for _, want := range []string{"key-1", "key-2"} {
+		select {
+		case got := <-authKeys:
+			assert.Equal(t, want, got, "each connection authenticates with a newly resolved key")
+		case <-time.After(10 * time.Second):
+			t.Fatalf("timed out waiting for the connection that authenticates with %s", want)
+		}
+	}
+}
+
+func TestConnectAPIKeyFuncError(t *testing.T) {
+	s := httptest.NewServer(http.HandlerFunc(connect))
+	defer s.Close()
+
+	u := "ws" + strings.TrimPrefix(s.URL, "http")
+	var retries uint64 = 0
+	keyErr := errors.New("token endpoint unavailable")
+	for name, fn := range map[string]func(context.Context) (string, error){
+		"error":     func(context.Context) (string, error) { return "", keyErr },
+		"empty key": func(context.Context) (string, error) { return "", nil },
+	} {
+		t.Run(name, func(t *testing.T) {
+			c, err := New(Config{
+				APIKeyFunc: fn,
+				Feed:       Feed(u),
+				Market:     Market(""),
+				MaxRetries: &retries,
+			})
+			assert.NotNil(t, c)
+			assert.Nil(t, err)
+
+			err = c.Connect()
+			assert.ErrorContains(t, err, "failed to get API key")
+			assert.Nil(t, c.conn, "a failed API key lookup must not leave a connection open")
+			c.Close()
+		})
+	}
 }
 
 func TestConnectAuthSuccess(t *testing.T) {
