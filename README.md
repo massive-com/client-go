@@ -263,6 +263,20 @@ for {
 
 See the [full example](./websocket/example/main.go) for more details on how to use this client effectively.
 
+### Indices for business
+
+Indices business customers open one connection per licensed feed. Set `Market` to the feed, with `BusinessFeed` for real-time or `DelayedBusinessFeed` for 15-minute delayed:
+
+```golang
+c, err := massivews.New(massivews.Config{
+    APIKey: "YOUR_API_KEY",
+    Feed:   massivews.BusinessFeed,
+    Market: massivews.IndicesCboeMain, // wss://business.massive.com/indices/cboe-main
+})
+```
+
+The feeds are `IndicesCboeMain`, `IndicesCboeCGI`, `IndicesCboeFTSE`, `IndicesCboeMSCI`, `IndicesCboeCCCY`, `IndicesCboeINAV`, `IndicesCboeMorningstar`, `IndicesNasdaqGIDS` and `IndicesCMEDowJones`. Topics are the same as `Indices` (`IndexValue`, `IndexMinAggs`, `IndexSecAggs`). See the [indices example](./websocket/example/indices/main.go).
+
 ## Developing & regenerating the client
 
 The repository is a mix of generated and hand-written code:
