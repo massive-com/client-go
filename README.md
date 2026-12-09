@@ -229,6 +229,18 @@ if err := c.Connect(); err != nil {
 
 The client automatically reconnects to the server when the connection is dropped. By default, it will attempt to reconnect indefinitely but the number of retries is configurable. When the client successfully reconnects, it automatically resubscribes to any topics that were set before the disconnect.
 
+To authenticate with a credential that expires, such as an access token, set `APIKeyFunc` instead of `APIKey`. The client calls it on every connect and reconnect, so each connection authenticates with a current credential. If it returns an error, that connection attempt fails and the client retries it with backoff.
+
+```golang
+c, err := massivews.New(massivews.Config{
+    APIKeyFunc: func(ctx context.Context) (string, error) {
+        return tokens.Token(ctx) // your token source
+    },
+    Feed:   massivews.RealTime,
+    Market: massivews.Stocks,
+})
+```
+
 ### Using the client
 
 After creating a client, subscribe to one or more topics and start accessing data. Currently, all of the data is pushed to a single output channel.

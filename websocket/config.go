@@ -1,6 +1,7 @@
 package massivews
 
 import (
+	"context"
 	"errors"
 )
 
@@ -8,6 +9,13 @@ import (
 type Config struct {
 	// APIKey is the API key used to authenticate against the server.
 	APIKey string
+
+	// APIKeyFunc returns the API key used to authenticate against the server. The client
+	// calls it on every connect and reconnect, so it can return a short-lived credential
+	// such as an access token. A returned error fails that connection attempt, which is
+	// then retried with backoff. The context is canceled when the client is closed.
+	// Set APIKey or APIKeyFunc, not both.
+	APIKeyFunc func(ctx context.Context) (string, error)
 
 	// Feed is the data feed (e.g. Delayed, RealTime) which represents the server host.
 	Feed Feed
@@ -42,8 +50,11 @@ type Config struct {
 }
 
 func (c *Config) validate() error {
-	if c.APIKey == "" {
+	if c.APIKey == "" && c.APIKeyFunc == nil {
 		return errors.New("API key is required")
+	}
+	if c.APIKey != "" && c.APIKeyFunc != nil {
+		return errors.New("set only one of APIKey and APIKeyFunc")
 	}
 
 	if c.Log == nil {
