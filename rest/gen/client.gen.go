@@ -3747,6 +3747,36 @@ type GetOptionsV1ExchangesParams struct {
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// GetOptionsV1FlexTradesParams defines parameters for GetOptionsV1FlexTrades.
+type GetOptionsV1FlexTradesParams struct {
+	// Timestamp The SIP timestamp in Unix nanoseconds. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	Timestamp *string `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// TimestampGt Filter greater than the value. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	TimestampGt *string `form:"timestamp.gt,omitempty" json:"timestamp.gt,omitempty"`
+
+	// TimestampGte Filter greater than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	TimestampGte *string `form:"timestamp.gte,omitempty" json:"timestamp.gte,omitempty"`
+
+	// TimestampLt Filter less than the value. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	TimestampLt *string `form:"timestamp.lt,omitempty" json:"timestamp.lt,omitempty"`
+
+	// TimestampLte Filter less than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	TimestampLte *string `form:"timestamp.lte,omitempty" json:"timestamp.lte,omitempty"`
+
+	// UnderlyingTicker The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings.
+	UnderlyingTicker *string `form:"underlying_ticker,omitempty" json:"underlying_ticker,omitempty"`
+
+	// UnderlyingTickerAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+	UnderlyingTickerAnyOf *string `form:"underlying_ticker.any_of,omitempty" json:"underlying_ticker.any_of,omitempty"`
+
+	// Limit Limit the maximum number of results returned. Defaults to '1000' if not specified. The maximum allowed limit is '50000'.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sort A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'timestamp' if not specified. The sort order defaults to 'asc' if not specified.
+	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
+}
+
 // GetOptionsV1OpenInterestParams defines parameters for GetOptionsV1OpenInterest.
 type GetOptionsV1OpenInterestParams struct {
 	// Ticker The options ticker symbol (e.g., O:SPY260123C00687000).
@@ -8446,6 +8476,9 @@ type ClientInterface interface {
 	// GetOptionsV1Exchanges request
 	GetOptionsV1Exchanges(ctx context.Context, params *GetOptionsV1ExchangesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetOptionsV1FlexTrades request
+	GetOptionsV1FlexTrades(ctx context.Context, params *GetOptionsV1FlexTradesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetOptionsV1OpenInterest request
 	GetOptionsV1OpenInterest(ctx context.Context, params *GetOptionsV1OpenInterestParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -9235,6 +9268,18 @@ func (c *Client) GetOptionsV1AnalyticsUnderlying(ctx context.Context, params *Ge
 
 func (c *Client) GetOptionsV1Exchanges(ctx context.Context, params *GetOptionsV1ExchangesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOptionsV1ExchangesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetOptionsV1FlexTrades(ctx context.Context, params *GetOptionsV1FlexTradesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetOptionsV1FlexTradesRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -23711,6 +23756,183 @@ func NewGetOptionsV1ExchangesRequest(server string, params *GetOptionsV1Exchange
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "limit", runtime.ParamLocationQuery, *params.Limit); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetOptionsV1FlexTradesRequest generates requests for GetOptionsV1FlexTrades
+func NewGetOptionsV1FlexTradesRequest(server string, params *GetOptionsV1FlexTradesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/options/v1/flex-trades")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Timestamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "timestamp", runtime.ParamLocationQuery, *params.Timestamp); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TimestampGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "timestamp.gt", runtime.ParamLocationQuery, *params.TimestampGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TimestampGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "timestamp.gte", runtime.ParamLocationQuery, *params.TimestampGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TimestampLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "timestamp.lt", runtime.ParamLocationQuery, *params.TimestampLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TimestampLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "timestamp.lte", runtime.ParamLocationQuery, *params.TimestampLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.UnderlyingTicker != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "underlying_ticker", runtime.ParamLocationQuery, *params.UnderlyingTicker); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.UnderlyingTickerAnyOf != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "underlying_ticker.any_of", runtime.ParamLocationQuery, *params.UnderlyingTickerAnyOf); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "limit", runtime.ParamLocationQuery, *params.Limit); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "sort", runtime.ParamLocationQuery, *params.Sort); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -48020,6 +48242,9 @@ type ClientWithResponsesInterface interface {
 	// GetOptionsV1ExchangesWithResponse request
 	GetOptionsV1ExchangesWithResponse(ctx context.Context, params *GetOptionsV1ExchangesParams, reqEditors ...RequestEditorFn) (*GetOptionsV1ExchangesResponse, error)
 
+	// GetOptionsV1FlexTradesWithResponse request
+	GetOptionsV1FlexTradesWithResponse(ctx context.Context, params *GetOptionsV1FlexTradesParams, reqEditors ...RequestEditorFn) (*GetOptionsV1FlexTradesResponse, error)
+
 	// GetOptionsV1OpenInterestWithResponse request
 	GetOptionsV1OpenInterestWithResponse(ctx context.Context, params *GetOptionsV1OpenInterestParams, reqEditors ...RequestEditorFn) (*GetOptionsV1OpenInterestResponse, error)
 
@@ -51888,6 +52113,148 @@ func (r GetOptionsV1ExchangesResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r GetOptionsV1ExchangesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetOptionsV1FlexTradesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		// NextUrl If present, this value can be used to fetch the next page.
+		NextUrl *string `json:"next_url,omitempty"`
+
+		// RequestId A request id assigned by the server.
+		RequestId string `json:"request_id"`
+
+		// Results The results for this request.
+		Results []struct {
+			// AdjustsId On an ADJ or ADJ% print, the id of the intraday print it adjusts.
+			AdjustsId *string `json:"adjusts_id,omitempty"`
+
+			// CancelsId On a cancel, the id of the print it cancels. Always omitted for now: Cboe, the only exchange parsed so far, publishes no FLEX cancels.
+			CancelsId *string `json:"cancels_id,omitempty"`
+
+			// ClearingSymbol The OCC clearing symbol as printed (e.g. 4SPY). Omitted on package headers.
+			ClearingSymbol *string `json:"clearing_symbol,omitempty"`
+
+			// ClosingPrice The underlying closing price on an ADJ or ADJ% print.
+			ClosingPrice *float64 `json:"closing_price,omitempty"`
+
+			// ContractType Possible values: call, put. Omitted on package headers.
+			ContractType *string `json:"contract_type,omitempty"`
+
+			// Date The trade date (formatted as YYYY-MM-DD).
+			Date *openapi_types.Date `json:"date,omitempty"`
+
+			// Delta The delta of a DAC or ADJ print.
+			Delta *float64 `json:"delta,omitempty"`
+
+			// DollarStrikePrice The strike price converted to dollars on an ADJ% print.
+			DollarStrikePrice *float64 `json:"dollar_strike_price,omitempty"`
+
+			// EquityLegCount The number of package legs that are stock trades, not reported as FLEX prints. Set on package headers only.
+			EquityLegCount *int32 `json:"equity_leg_count,omitempty"`
+
+			// Exchange The exchange ID. See Exchanges mapping for details.
+			Exchange int32 `json:"exchange"`
+
+			// ExerciseStyle Possible values: american, european. Omitted on a package header whose legs mix exercise styles.
+			ExerciseStyle *string `json:"exercise_style,omitempty"`
+
+			// ExpirationDate The contract expiration date (formatted as YYYY-MM-DD). Omitted on package headers.
+			ExpirationDate *openapi_types.Date `json:"expiration_date,omitempty"`
+
+			// FinalPrice The final dollar premium of an ADJ or ADJ% print: price + (closing_price - reference_price) * delta for ADJ, the printed dollar price for ADJ%. Omitted when the per-leg result is not a real premium: on legs of packages where the exchange printed the same ±1 package delta on every leg, and when the result is negative.
+			FinalPrice *float64 `json:"final_price,omitempty"`
+
+			// Id The unique identifier for this print, composed of the SIP timestamp and the sequence number. Matches the id of the admin message it was parsed from.
+			Id string `json:"id"`
+
+			// LegCount The total number of legs in the package, including standard (listed) option and equity legs that are not printed as FLEX text. Set on package headers and legs.
+			LegCount *int32 `json:"leg_count,omitempty"`
+
+			// LegNumber The position of the leg in its package, starting at 1. Set on package legs only.
+			LegNumber *int32 `json:"leg_number,omitempty"`
+
+			// Message The administrative message text as distributed by OPRA.
+			Message string `json:"message"`
+
+			// MessageType Whether the print reports a trade or cancels one. Possible values: last_sale, cancel.
+			MessageType *string `json:"message_type,omitempty"`
+
+			// PackageId The id of the package header. Set on package headers and their legs, including the after-close ADJ print of a leg. When the exchange prints the same header twice and splits the legs between the copies, only the first header is returned and all legs carry its id.
+			PackageId *string `json:"package_id,omitempty"`
+
+			// Price The premium as printed. On a package header, the net package price, which may be negative.
+			Price *float64 `json:"price,omitempty"`
+
+			// PriceFormat How price and strike_price are expressed. Possible values: dollars, percent (of the underlying's closing value). Omitted on package headers.
+			PriceFormat *string `json:"price_format,omitempty"`
+
+			// PriceType Possible values: standard, delta_adjusted_initial (an intraday DAC print), delta_adjusted_final (the after-close ADJ print of a DAC trade), percent_adjusted (the after-close ADJ% print of a percent trade). Omitted on package headers.
+			PriceType *string `json:"price_type,omitempty"`
+
+			// RecordType Possible values: single_leg (a standalone FLEX trade), package (the header of a multi-leg package, carrying the net package price), package_leg (one FLEX leg of a package).
+			RecordType string `json:"record_type"`
+
+			// ReferencePrice The underlying reference price of a DAC or ADJ print.
+			ReferencePrice *float64 `json:"reference_price,omitempty"`
+
+			// Retransmission True if this record was retransmitted. Omitted when false.
+			Retransmission *bool `json:"retransmission,omitempty"`
+
+			// SequenceNumber The sequence number represents the sequence in which admin events happened. These are increasing and unique, but will not always be sequential.
+			SequenceNumber int64 `json:"sequence_number"`
+
+			// Settlement Possible values: am, pm, asian. Omitted on a package header whose legs mix settlements, or that does not print a settlement.
+			Settlement *string `json:"settlement,omitempty"`
+
+			// Size The number of contracts. On a package header, the package quantity; a leg's size may differ from it in ratio packages.
+			Size *int64 `json:"size,omitempty"`
+
+			// StandardLegCount The number of package legs that are standard (listed) options, reported as regular trades rather than FLEX prints. Set on package headers only.
+			StandardLegCount *int32 `json:"standard_leg_count,omitempty"`
+
+			// StrikePrice The strike price, in dollars, or in percent of the underlying close when price_format is percent. Omitted on package headers.
+			StrikePrice *float64 `json:"strike_price,omitempty"`
+
+			// Timestamp The SIP timestamp in Unix nanoseconds.
+			Timestamp int64 `json:"timestamp"`
+
+			// UnderlyingTicker The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings.
+			UnderlyingTicker *string `json:"underlying_ticker,omitempty"`
+		} `json:"results"`
+
+		// Status The status of this request's response.
+		Status GetOptionsV1FlexTrades200Status `json:"status"`
+	}
+	JSON400 *struct {
+		// Error A message describing the source of the error.
+		Error string `json:"error"`
+
+		// RequestId A request id assigned by the server.
+		RequestId string `json:"request_id"`
+
+		// Status The status of this request's response.
+		Status GetOptionsV1FlexTrades400Status `json:"status"`
+	}
+}
+type GetOptionsV1FlexTrades200Status string
+type GetOptionsV1FlexTrades400Status string
+
+// Status returns HTTPResponse.Status
+func (r GetOptionsV1FlexTradesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetOptionsV1FlexTradesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -60641,7 +61008,7 @@ type ListOptionsContractsResponse struct {
 			// UnderlyingTicker The underlying ticker that the option contract relates to.
 			UnderlyingTicker *string `json:"underlying_ticker,omitempty"`
 
-			// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.
+			// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.
 			UnderlyingType *ListOptionsContracts200ResultsUnderlyingType `json:"underlying_type,omitempty"`
 		} `json:"results,omitempty"`
 
@@ -60740,7 +61107,7 @@ type GetOptionsContractResponse struct {
 			// UnderlyingTicker The underlying ticker that the option contract relates to.
 			UnderlyingTicker *string `json:"underlying_ticker,omitempty"`
 
-			// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.
+			// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.
 			UnderlyingType *GetOptionsContract200ResultsUnderlyingType `json:"underlying_type,omitempty"`
 		} `json:"results,omitempty"`
 
@@ -61301,7 +61668,7 @@ type GetSnapshotsResponse struct {
 
 			// Session Comprehensive trading session metrics, detailing price changes, trading volume, and key price points (open, close, high, low) for the asset within the current trading day. Includes specific changes during early, regular, and late trading periods to enable detailed performance analysis and trend tracking.
 			//
-			// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0.
+			// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks and options snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0. On a weekend or market holiday, options snapshots return the values from the last trading session.
 			//
 			// During early trading on stocks snapshots, `volume` and `price` track the session as it happens, but `open`, `high`, `low`, `close` and `vwap` are omitted until the regular session opens, as those report official session prices. They appear from the open and remain through late trading.
 			//
@@ -61532,37 +61899,39 @@ type GetOptionsChainResponse struct {
 			// BreakEvenPrice The price of the underlying asset for the contract to break even. For a call, this value is (strike price + premium paid). For a put, this value is (strike price - premium paid).
 			BreakEvenPrice float64 `json:"break_even_price"`
 
-			// Day The most recent daily bar for this contract.
+			// Day The daily bar for this contract in the current trading session.
+			//
+			// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.
 			Day struct {
 				// Change The value of the price change for the contract from the previous trading day.
-				Change float64 `json:"change"`
+				Change *float64 `json:"change,omitempty"`
 
 				// ChangePercent The percent of the price change for the contract from the previous trading day.
-				ChangePercent float64 `json:"change_percent"`
+				ChangePercent *float64 `json:"change_percent,omitempty"`
 
 				// Close The closing price for the contract of the day.
-				Close float64 `json:"close"`
+				Close *float64 `json:"close,omitempty"`
 
 				// High The highest price for the contract of the day.
-				High float64 `json:"high"`
+				High *float64 `json:"high,omitempty"`
 
 				// LastUpdated The nanosecond timestamp of when this information was updated.
 				LastUpdated *int64 `json:"last_updated,omitempty"`
 
 				// Low The lowest price for the contract of the day.
-				Low float64 `json:"low"`
+				Low *float64 `json:"low,omitempty"`
 
 				// Open The open price for the contract of the day.
-				Open float64 `json:"open"`
+				Open *float64 `json:"open,omitempty"`
 
-				// PreviousClose The closing price for the contract of previous trading day.
-				PreviousClose float64 `json:"previous_close"`
+				// PreviousClose The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.
+				PreviousClose *float64 `json:"previous_close,omitempty"`
 
-				// Volume The trading volume for the contract of the day.
-				Volume float64 `json:"volume"`
+				// Volume The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.
+				Volume *float64 `json:"volume,omitempty"`
 
 				// Vwap The trading volume weighted average price for the contract of the day.
-				Vwap float64 `json:"vwap"`
+				Vwap *float64 `json:"vwap,omitempty"`
 			} `json:"day"`
 
 			// Details The details for this contract.
@@ -61733,37 +62102,39 @@ type GetOptionContractResponse struct {
 			// BreakEvenPrice The price of the underlying asset for the contract to break even. For a call, this value is (strike price + premium paid). For a put, this value is (strike price - premium paid).
 			BreakEvenPrice float64 `json:"break_even_price"`
 
-			// Day The most recent daily bar for this contract.
+			// Day The daily bar for this contract in the current trading session.
+			//
+			// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.
 			Day struct {
 				// Change The value of the price change for the contract from the previous trading day.
-				Change float64 `json:"change"`
+				Change *float64 `json:"change,omitempty"`
 
 				// ChangePercent The percent of the price change for the contract from the previous trading day.
-				ChangePercent float64 `json:"change_percent"`
+				ChangePercent *float64 `json:"change_percent,omitempty"`
 
 				// Close The closing price for the contract of the day.
-				Close float64 `json:"close"`
+				Close *float64 `json:"close,omitempty"`
 
 				// High The highest price for the contract of the day.
-				High float64 `json:"high"`
+				High *float64 `json:"high,omitempty"`
 
 				// LastUpdated The nanosecond timestamp of when this information was updated.
 				LastUpdated *int64 `json:"last_updated,omitempty"`
 
 				// Low The lowest price for the contract of the day.
-				Low float64 `json:"low"`
+				Low *float64 `json:"low,omitempty"`
 
 				// Open The open price for the contract of the day.
-				Open float64 `json:"open"`
+				Open *float64 `json:"open,omitempty"`
 
-				// PreviousClose The closing price for the contract of previous trading day.
-				PreviousClose float64 `json:"previous_close"`
+				// PreviousClose The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.
+				PreviousClose *float64 `json:"previous_close,omitempty"`
 
-				// Volume The trading volume for the contract of the day.
-				Volume float64 `json:"volume"`
+				// Volume The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.
+				Volume *float64 `json:"volume,omitempty"`
 
 				// Vwap The trading volume weighted average price for the contract of the day.
-				Vwap float64 `json:"vwap"`
+				Vwap *float64 `json:"vwap,omitempty"`
 			} `json:"day"`
 
 			// Details The details for this contract.
@@ -62611,6 +62982,15 @@ func (c *ClientWithResponses) GetOptionsV1ExchangesWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseGetOptionsV1ExchangesResponse(rsp)
+}
+
+// GetOptionsV1FlexTradesWithResponse request returning *GetOptionsV1FlexTradesResponse
+func (c *ClientWithResponses) GetOptionsV1FlexTradesWithResponse(ctx context.Context, params *GetOptionsV1FlexTradesParams, reqEditors ...RequestEditorFn) (*GetOptionsV1FlexTradesResponse, error) {
+	rsp, err := c.GetOptionsV1FlexTrades(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetOptionsV1FlexTradesResponse(rsp)
 }
 
 // GetOptionsV1OpenInterestWithResponse request returning *GetOptionsV1OpenInterestResponse
@@ -67567,6 +67947,159 @@ func ParseGetOptionsV1ExchangesResponse(rsp *http.Response) (*GetOptionsV1Exchan
 
 			// Status The status of this request's response.
 			Status GetOptionsV1Exchanges400Status `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case rsp.StatusCode == 200:
+		// Content-type (application/vnd.apache.arrow.file) unsupported
+
+	}
+
+	return response, nil
+}
+
+// ParseGetOptionsV1FlexTradesResponse parses an HTTP response from a GetOptionsV1FlexTradesWithResponse call
+func ParseGetOptionsV1FlexTradesResponse(rsp *http.Response) (*GetOptionsV1FlexTradesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetOptionsV1FlexTradesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// NextUrl If present, this value can be used to fetch the next page.
+			NextUrl *string `json:"next_url,omitempty"`
+
+			// RequestId A request id assigned by the server.
+			RequestId string `json:"request_id"`
+
+			// Results The results for this request.
+			Results []struct {
+				// AdjustsId On an ADJ or ADJ% print, the id of the intraday print it adjusts.
+				AdjustsId *string `json:"adjusts_id,omitempty"`
+
+				// CancelsId On a cancel, the id of the print it cancels. Always omitted for now: Cboe, the only exchange parsed so far, publishes no FLEX cancels.
+				CancelsId *string `json:"cancels_id,omitempty"`
+
+				// ClearingSymbol The OCC clearing symbol as printed (e.g. 4SPY). Omitted on package headers.
+				ClearingSymbol *string `json:"clearing_symbol,omitempty"`
+
+				// ClosingPrice The underlying closing price on an ADJ or ADJ% print.
+				ClosingPrice *float64 `json:"closing_price,omitempty"`
+
+				// ContractType Possible values: call, put. Omitted on package headers.
+				ContractType *string `json:"contract_type,omitempty"`
+
+				// Date The trade date (formatted as YYYY-MM-DD).
+				Date *openapi_types.Date `json:"date,omitempty"`
+
+				// Delta The delta of a DAC or ADJ print.
+				Delta *float64 `json:"delta,omitempty"`
+
+				// DollarStrikePrice The strike price converted to dollars on an ADJ% print.
+				DollarStrikePrice *float64 `json:"dollar_strike_price,omitempty"`
+
+				// EquityLegCount The number of package legs that are stock trades, not reported as FLEX prints. Set on package headers only.
+				EquityLegCount *int32 `json:"equity_leg_count,omitempty"`
+
+				// Exchange The exchange ID. See Exchanges mapping for details.
+				Exchange int32 `json:"exchange"`
+
+				// ExerciseStyle Possible values: american, european. Omitted on a package header whose legs mix exercise styles.
+				ExerciseStyle *string `json:"exercise_style,omitempty"`
+
+				// ExpirationDate The contract expiration date (formatted as YYYY-MM-DD). Omitted on package headers.
+				ExpirationDate *openapi_types.Date `json:"expiration_date,omitempty"`
+
+				// FinalPrice The final dollar premium of an ADJ or ADJ% print: price + (closing_price - reference_price) * delta for ADJ, the printed dollar price for ADJ%. Omitted when the per-leg result is not a real premium: on legs of packages where the exchange printed the same ±1 package delta on every leg, and when the result is negative.
+				FinalPrice *float64 `json:"final_price,omitempty"`
+
+				// Id The unique identifier for this print, composed of the SIP timestamp and the sequence number. Matches the id of the admin message it was parsed from.
+				Id string `json:"id"`
+
+				// LegCount The total number of legs in the package, including standard (listed) option and equity legs that are not printed as FLEX text. Set on package headers and legs.
+				LegCount *int32 `json:"leg_count,omitempty"`
+
+				// LegNumber The position of the leg in its package, starting at 1. Set on package legs only.
+				LegNumber *int32 `json:"leg_number,omitempty"`
+
+				// Message The administrative message text as distributed by OPRA.
+				Message string `json:"message"`
+
+				// MessageType Whether the print reports a trade or cancels one. Possible values: last_sale, cancel.
+				MessageType *string `json:"message_type,omitempty"`
+
+				// PackageId The id of the package header. Set on package headers and their legs, including the after-close ADJ print of a leg. When the exchange prints the same header twice and splits the legs between the copies, only the first header is returned and all legs carry its id.
+				PackageId *string `json:"package_id,omitempty"`
+
+				// Price The premium as printed. On a package header, the net package price, which may be negative.
+				Price *float64 `json:"price,omitempty"`
+
+				// PriceFormat How price and strike_price are expressed. Possible values: dollars, percent (of the underlying's closing value). Omitted on package headers.
+				PriceFormat *string `json:"price_format,omitempty"`
+
+				// PriceType Possible values: standard, delta_adjusted_initial (an intraday DAC print), delta_adjusted_final (the after-close ADJ print of a DAC trade), percent_adjusted (the after-close ADJ% print of a percent trade). Omitted on package headers.
+				PriceType *string `json:"price_type,omitempty"`
+
+				// RecordType Possible values: single_leg (a standalone FLEX trade), package (the header of a multi-leg package, carrying the net package price), package_leg (one FLEX leg of a package).
+				RecordType string `json:"record_type"`
+
+				// ReferencePrice The underlying reference price of a DAC or ADJ print.
+				ReferencePrice *float64 `json:"reference_price,omitempty"`
+
+				// Retransmission True if this record was retransmitted. Omitted when false.
+				Retransmission *bool `json:"retransmission,omitempty"`
+
+				// SequenceNumber The sequence number represents the sequence in which admin events happened. These are increasing and unique, but will not always be sequential.
+				SequenceNumber int64 `json:"sequence_number"`
+
+				// Settlement Possible values: am, pm, asian. Omitted on a package header whose legs mix settlements, or that does not print a settlement.
+				Settlement *string `json:"settlement,omitempty"`
+
+				// Size The number of contracts. On a package header, the package quantity; a leg's size may differ from it in ratio packages.
+				Size *int64 `json:"size,omitempty"`
+
+				// StandardLegCount The number of package legs that are standard (listed) options, reported as regular trades rather than FLEX prints. Set on package headers only.
+				StandardLegCount *int32 `json:"standard_leg_count,omitempty"`
+
+				// StrikePrice The strike price, in dollars, or in percent of the underlying close when price_format is percent. Omitted on package headers.
+				StrikePrice *float64 `json:"strike_price,omitempty"`
+
+				// Timestamp The SIP timestamp in Unix nanoseconds.
+				Timestamp int64 `json:"timestamp"`
+
+				// UnderlyingTicker The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings.
+				UnderlyingTicker *string `json:"underlying_ticker,omitempty"`
+			} `json:"results"`
+
+			// Status The status of this request's response.
+			Status GetOptionsV1FlexTrades200Status `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			// Error A message describing the source of the error.
+			Error string `json:"error"`
+
+			// RequestId A request id assigned by the server.
+			RequestId string `json:"request_id"`
+
+			// Status The status of this request's response.
+			Status GetOptionsV1FlexTrades400Status `json:"status"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -77138,7 +77671,7 @@ func ParseListOptionsContractsResponse(rsp *http.Response) (*ListOptionsContract
 				// UnderlyingTicker The underlying ticker that the option contract relates to.
 				UnderlyingTicker *string `json:"underlying_ticker,omitempty"`
 
-				// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.
+				// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.
 				UnderlyingType *ListOptionsContracts200ResultsUnderlyingType `json:"underlying_type,omitempty"`
 			} `json:"results,omitempty"`
 
@@ -77240,7 +77773,7 @@ func ParseGetOptionsContractResponse(rsp *http.Response) (*GetOptionsContractRes
 				// UnderlyingTicker The underlying ticker that the option contract relates to.
 				UnderlyingTicker *string `json:"underlying_ticker,omitempty"`
 
-				// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.
+				// UnderlyingType What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.
 				UnderlyingType *GetOptionsContract200ResultsUnderlyingType `json:"underlying_type,omitempty"`
 			} `json:"results,omitempty"`
 
@@ -77838,7 +78371,7 @@ func ParseGetSnapshotsResponse(rsp *http.Response) (*GetSnapshotsResponse, error
 
 				// Session Comprehensive trading session metrics, detailing price changes, trading volume, and key price points (open, close, high, low) for the asset within the current trading day. Includes specific changes during early, regular, and late trading periods to enable detailed performance analysis and trend tracking.
 				//
-				// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0.
+				// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks and options snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0. On a weekend or market holiday, options snapshots return the values from the last trading session.
 				//
 				// During early trading on stocks snapshots, `volume` and `price` track the session as it happens, but `open`, `high`, `low`, `close` and `vwap` are omitted until the regular session opens, as those report official session prices. They appear from the open and remain through late trading.
 				//
@@ -78068,37 +78601,39 @@ func ParseGetOptionsChainResponse(rsp *http.Response) (*GetOptionsChainResponse,
 				// BreakEvenPrice The price of the underlying asset for the contract to break even. For a call, this value is (strike price + premium paid). For a put, this value is (strike price - premium paid).
 				BreakEvenPrice float64 `json:"break_even_price"`
 
-				// Day The most recent daily bar for this contract.
+				// Day The daily bar for this contract in the current trading session.
+				//
+				// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.
 				Day struct {
 					// Change The value of the price change for the contract from the previous trading day.
-					Change float64 `json:"change"`
+					Change *float64 `json:"change,omitempty"`
 
 					// ChangePercent The percent of the price change for the contract from the previous trading day.
-					ChangePercent float64 `json:"change_percent"`
+					ChangePercent *float64 `json:"change_percent,omitempty"`
 
 					// Close The closing price for the contract of the day.
-					Close float64 `json:"close"`
+					Close *float64 `json:"close,omitempty"`
 
 					// High The highest price for the contract of the day.
-					High float64 `json:"high"`
+					High *float64 `json:"high,omitempty"`
 
 					// LastUpdated The nanosecond timestamp of when this information was updated.
 					LastUpdated *int64 `json:"last_updated,omitempty"`
 
 					// Low The lowest price for the contract of the day.
-					Low float64 `json:"low"`
+					Low *float64 `json:"low,omitempty"`
 
 					// Open The open price for the contract of the day.
-					Open float64 `json:"open"`
+					Open *float64 `json:"open,omitempty"`
 
-					// PreviousClose The closing price for the contract of previous trading day.
-					PreviousClose float64 `json:"previous_close"`
+					// PreviousClose The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.
+					PreviousClose *float64 `json:"previous_close,omitempty"`
 
-					// Volume The trading volume for the contract of the day.
-					Volume float64 `json:"volume"`
+					// Volume The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.
+					Volume *float64 `json:"volume,omitempty"`
 
 					// Vwap The trading volume weighted average price for the contract of the day.
-					Vwap float64 `json:"vwap"`
+					Vwap *float64 `json:"vwap,omitempty"`
 				} `json:"day"`
 
 				// Details The details for this contract.
@@ -78268,37 +78803,39 @@ func ParseGetOptionContractResponse(rsp *http.Response) (*GetOptionContractRespo
 				// BreakEvenPrice The price of the underlying asset for the contract to break even. For a call, this value is (strike price + premium paid). For a put, this value is (strike price - premium paid).
 				BreakEvenPrice float64 `json:"break_even_price"`
 
-				// Day The most recent daily bar for this contract.
+				// Day The daily bar for this contract in the current trading session.
+				//
+				// Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.
 				Day struct {
 					// Change The value of the price change for the contract from the previous trading day.
-					Change float64 `json:"change"`
+					Change *float64 `json:"change,omitempty"`
 
 					// ChangePercent The percent of the price change for the contract from the previous trading day.
-					ChangePercent float64 `json:"change_percent"`
+					ChangePercent *float64 `json:"change_percent,omitempty"`
 
 					// Close The closing price for the contract of the day.
-					Close float64 `json:"close"`
+					Close *float64 `json:"close,omitempty"`
 
 					// High The highest price for the contract of the day.
-					High float64 `json:"high"`
+					High *float64 `json:"high,omitempty"`
 
 					// LastUpdated The nanosecond timestamp of when this information was updated.
 					LastUpdated *int64 `json:"last_updated,omitempty"`
 
 					// Low The lowest price for the contract of the day.
-					Low float64 `json:"low"`
+					Low *float64 `json:"low,omitempty"`
 
 					// Open The open price for the contract of the day.
-					Open float64 `json:"open"`
+					Open *float64 `json:"open,omitempty"`
 
-					// PreviousClose The closing price for the contract of previous trading day.
-					PreviousClose float64 `json:"previous_close"`
+					// PreviousClose The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.
+					PreviousClose *float64 `json:"previous_close,omitempty"`
 
-					// Volume The trading volume for the contract of the day.
-					Volume float64 `json:"volume"`
+					// Volume The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.
+					Volume *float64 `json:"volume,omitempty"`
 
 					// Vwap The trading volume weighted average price for the contract of the day.
-					Vwap float64 `json:"vwap"`
+					Vwap *float64 `json:"vwap,omitempty"`
 				} `json:"day"`
 
 				// Details The details for this contract.
