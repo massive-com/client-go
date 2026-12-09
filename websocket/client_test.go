@@ -369,3 +369,84 @@ func TestRouteOptionsAdmin(t *testing.T) {
 	}
 	assert.Equal(t, 0, len(c.Output()))
 }
+
+var indicesFeedMarkets = map[Market]string{
+	IndicesCboeMain:        "indices/cboe-main",
+	IndicesCboeCGI:         "indices/cboe-cgi",
+	IndicesCboeFTSE:        "indices/cboe-ftse",
+	IndicesCboeMSCI:        "indices/cboe-msci",
+	IndicesCboeCCCY:        "indices/cboe-cccy",
+	IndicesCboeINAV:        "indices/cboe-inav",
+	IndicesCboeMorningstar: "indices/cboe-mstar",
+	IndicesNasdaqGIDS:      "indices/nasdaq-gids",
+	IndicesCMEDowJones:     "indices/cme-dow-jones",
+}
+
+func TestNewIndicesFeeds(t *testing.T) {
+	for market, path := range indicesFeedMarkets {
+		for feed, host := range map[Feed]string{
+			BusinessFeed:        "wss://business.massive.com",
+			DelayedBusinessFeed: "wss://delayed-business.massive.com",
+		} {
+			c, err := New(Config{APIKey: "test", Feed: feed, Market: market})
+			assert.Nil(t, err)
+			assert.Equal(t, host+"/"+path, c.url)
+		}
+	}
+}
+
+func TestSubscribeIndicesFeeds(t *testing.T) {
+	for market := range indicesFeedMarkets {
+		c, err := New(Config{APIKey: "test", Feed: BusinessFeed, Market: market})
+		assert.Nil(t, err)
+		for _, topic := range []Topic{IndexValue, IndexMinAggs, IndexSecAggs} {
+			assert.Nil(t, c.Subscribe(topic, "I:DJI"), "%v %v", market, topic)
+		}
+		assert.NotNil(t, c.Subscribe(StocksTrades, "AAPL"), "%v accepted a stocks topic", market)
+	}
+}
+
+// nextOutput reads the next routed message, failing instead of blocking when
+// the client dropped it.
+func nextOutput(t *testing.T, c *Client) any {
+	t.Helper()
+	select {
+	case out := <-c.Output():
+		return out
+	case <-time.After(time.Second):
+		t.Fatal("no message was routed to the output channel")
+		return nil
+	}
+}
+
+func TestRouteIndicesFeeds(t *testing.T) {
+	// frames captured from wss://business.massive.com/indices/cme-dow-jones
+	frames := []string{
+		`[{"ev":"V","val":50691.66,"T":"I:DJI","t":1796834366004}]`,
+		`[{"ev":"A","sym":"I:DJI","o":50690.53,"c":50690.53,"h":50690.53,"l":50690.53,"s":1796834363000,"e":1796834364000}]`,
+	}
+
+	for market := range indicesFeedMarkets {
+		c, err := New(Config{APIKey: "test", Feed: BusinessFeed, Market: market})
+		assert.Nil(t, err)
+
+		for _, frame := range frames {
+			var msgs []json.RawMessage
+			assert.Nil(t, json.Unmarshal([]byte(frame), &msgs))
+			assert.Nil(t, c.route(msgs))
+		}
+
+		assert.Equal(t, models.IndexValue{
+			EventType: models.EventType{EventType: "V"},
+			Value:     50691.66,
+			Ticker:    "I:DJI",
+			Timestamp: 1796834366004,
+		}, nextOutput(t, c), market)
+		agg, ok := nextOutput(t, c).(models.EquityAgg)
+		assert.True(t, ok, market)
+		assert.Equal(t, "I:DJI", agg.Symbol, market)
+		assert.Equal(t, 50690.53, agg.Close, market)
+		assert.Equal(t, int64(1796834363000), agg.StartTimestamp, market)
+		assert.Equal(t, 0, len(c.Output()), market)
+	}
+}

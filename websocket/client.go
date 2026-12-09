@@ -690,7 +690,8 @@ func (c *Client) handleData(eventType string, msg json.RawMessage) {
 		default:
 			c.log.Infof("unknown message type '%s' for market %s", sanitize(eventType), c.market)
 		}
-	case Indices:
+	case Indices, IndicesCboeMain, IndicesCboeCGI, IndicesCboeFTSE, IndicesCboeMSCI, IndicesCboeCCCY,
+		IndicesCboeINAV, IndicesCboeMorningstar, IndicesNasdaqGIDS, IndicesCMEDowJones:
 		switch eventType {
 		case "A", "AM":
 			var out models.EquityAgg

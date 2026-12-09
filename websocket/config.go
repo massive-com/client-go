@@ -104,6 +104,20 @@ const (
 	FuturesCOMEX Market = "futures/comex"
 )
 
+// Indices business feeds. Business customers open one connection per licensed
+// feed, using BusinessFeed (real-time) or DelayedBusinessFeed (15-minute delayed).
+const (
+	IndicesCboeMain        Market = "indices/cboe-main"
+	IndicesCboeCGI         Market = "indices/cboe-cgi"
+	IndicesCboeFTSE        Market = "indices/cboe-ftse"
+	IndicesCboeMSCI        Market = "indices/cboe-msci"
+	IndicesCboeCCCY        Market = "indices/cboe-cccy"
+	IndicesCboeINAV        Market = "indices/cboe-inav"
+	IndicesCboeMorningstar Market = "indices/cboe-mstar"
+	IndicesNasdaqGIDS      Market = "indices/nasdaq-gids"
+	IndicesCMEDowJones     Market = "indices/cme-dow-jones"
+)
+
 func (m Market) supports(topic Topic) bool {
 	// FMV is supported for Stocks, Options, Forex, and Crypto but is not within the range
 	// so we need to make sure FMV is suppored if these markets are used.
@@ -118,7 +132,8 @@ func (m Market) supports(topic Topic) bool {
 		return isBusinessFairMarketValue || (topic > forexMin && topic < forexMax)
 	case Crypto:
 		return isBusinessFairMarketValue || (topic > cryptoMin && topic < cryptoMax)
-	case Indices:
+	case Indices, IndicesCboeMain, IndicesCboeCGI, IndicesCboeFTSE, IndicesCboeMSCI, IndicesCboeCCCY,
+		IndicesCboeINAV, IndicesCboeMorningstar, IndicesNasdaqGIDS, IndicesCMEDowJones:
 		return topic == IndexSecAggs || topic == IndexMinAggs || topic == IndexValue
 	case Futures, FuturesCME, FuturesCBOT, FuturesNYMEX, FuturesCOMEX:
 		return topic > futuresMin && topic < futuresMax
