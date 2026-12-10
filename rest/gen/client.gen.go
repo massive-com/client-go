@@ -21,6 +21,54 @@ const (
 	ApiKeyScopes = "apiKey.Scopes"
 )
 
+// Defines values for GetBenzingaV1CallsParamsStatus.
+const (
+	GetBenzingaV1CallsParamsStatusCompleted            GetBenzingaV1CallsParamsStatus = "completed"
+	GetBenzingaV1CallsParamsStatusFailed               GetBenzingaV1CallsParamsStatus = "failed"
+	GetBenzingaV1CallsParamsStatusInProgress           GetBenzingaV1CallsParamsStatus = "in_progress"
+	GetBenzingaV1CallsParamsStatusInvalid              GetBenzingaV1CallsParamsStatus = "invalid"
+	GetBenzingaV1CallsParamsStatusLinkExtractionFailed GetBenzingaV1CallsParamsStatus = "link_extraction_failed"
+	GetBenzingaV1CallsParamsStatusLiveCompleted        GetBenzingaV1CallsParamsStatus = "live_completed"
+	GetBenzingaV1CallsParamsStatusScheduled            GetBenzingaV1CallsParamsStatus = "scheduled"
+	GetBenzingaV1CallsParamsStatusStarted              GetBenzingaV1CallsParamsStatus = "started"
+)
+
+// Defines values for GetBenzingaV1CallsParamsStatusAnyOf.
+const (
+	GetBenzingaV1CallsParamsStatusAnyOfCompleted            GetBenzingaV1CallsParamsStatusAnyOf = "completed"
+	GetBenzingaV1CallsParamsStatusAnyOfFailed               GetBenzingaV1CallsParamsStatusAnyOf = "failed"
+	GetBenzingaV1CallsParamsStatusAnyOfInProgress           GetBenzingaV1CallsParamsStatusAnyOf = "in_progress"
+	GetBenzingaV1CallsParamsStatusAnyOfInvalid              GetBenzingaV1CallsParamsStatusAnyOf = "invalid"
+	GetBenzingaV1CallsParamsStatusAnyOfLinkExtractionFailed GetBenzingaV1CallsParamsStatusAnyOf = "link_extraction_failed"
+	GetBenzingaV1CallsParamsStatusAnyOfLiveCompleted        GetBenzingaV1CallsParamsStatusAnyOf = "live_completed"
+	GetBenzingaV1CallsParamsStatusAnyOfScheduled            GetBenzingaV1CallsParamsStatusAnyOf = "scheduled"
+	GetBenzingaV1CallsParamsStatusAnyOfStarted              GetBenzingaV1CallsParamsStatusAnyOf = "started"
+)
+
+// Defines values for GetBenzingaV1TranscriptsParamsStatus.
+const (
+	GetBenzingaV1TranscriptsParamsStatusCompleted            GetBenzingaV1TranscriptsParamsStatus = "completed"
+	GetBenzingaV1TranscriptsParamsStatusFailed               GetBenzingaV1TranscriptsParamsStatus = "failed"
+	GetBenzingaV1TranscriptsParamsStatusInProgress           GetBenzingaV1TranscriptsParamsStatus = "in_progress"
+	GetBenzingaV1TranscriptsParamsStatusInvalid              GetBenzingaV1TranscriptsParamsStatus = "invalid"
+	GetBenzingaV1TranscriptsParamsStatusLinkExtractionFailed GetBenzingaV1TranscriptsParamsStatus = "link_extraction_failed"
+	GetBenzingaV1TranscriptsParamsStatusLiveCompleted        GetBenzingaV1TranscriptsParamsStatus = "live_completed"
+	GetBenzingaV1TranscriptsParamsStatusScheduled            GetBenzingaV1TranscriptsParamsStatus = "scheduled"
+	GetBenzingaV1TranscriptsParamsStatusStarted              GetBenzingaV1TranscriptsParamsStatus = "started"
+)
+
+// Defines values for GetBenzingaV1TranscriptsParamsStatusAnyOf.
+const (
+	GetBenzingaV1TranscriptsParamsStatusAnyOfCompleted            GetBenzingaV1TranscriptsParamsStatusAnyOf = "completed"
+	GetBenzingaV1TranscriptsParamsStatusAnyOfFailed               GetBenzingaV1TranscriptsParamsStatusAnyOf = "failed"
+	GetBenzingaV1TranscriptsParamsStatusAnyOfInProgress           GetBenzingaV1TranscriptsParamsStatusAnyOf = "in_progress"
+	GetBenzingaV1TranscriptsParamsStatusAnyOfInvalid              GetBenzingaV1TranscriptsParamsStatusAnyOf = "invalid"
+	GetBenzingaV1TranscriptsParamsStatusAnyOfLinkExtractionFailed GetBenzingaV1TranscriptsParamsStatusAnyOf = "link_extraction_failed"
+	GetBenzingaV1TranscriptsParamsStatusAnyOfLiveCompleted        GetBenzingaV1TranscriptsParamsStatusAnyOf = "live_completed"
+	GetBenzingaV1TranscriptsParamsStatusAnyOfScheduled            GetBenzingaV1TranscriptsParamsStatusAnyOf = "scheduled"
+	GetBenzingaV1TranscriptsParamsStatusAnyOfStarted              GetBenzingaV1TranscriptsParamsStatusAnyOf = "started"
+)
+
 // Defines values for GetConsumerSpendingEuV1MerchantAggregatesParamsUserCountry.
 const (
 	GetConsumerSpendingEuV1MerchantAggregatesParamsUserCountryAT      GetConsumerSpendingEuV1MerchantAggregatesParamsUserCountry = "AT"
@@ -1601,6 +1649,126 @@ type GetBenzingaV1BullsBearsSayParams struct {
 	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
 }
 
+// GetBenzingaV1CallsParams defines parameters for GetBenzingaV1Calls.
+type GetBenzingaV1CallsParams struct {
+	// Ticker The stock ticker symbol for the company associated with the conference call.
+	Ticker *string `form:"ticker,omitempty" json:"ticker,omitempty"`
+
+	// TickerAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+	TickerAnyOf *string `form:"ticker.any_of,omitempty" json:"ticker.any_of,omitempty"`
+
+	// TickerGt Filter greater than the value.
+	TickerGt *string `form:"ticker.gt,omitempty" json:"ticker.gt,omitempty"`
+
+	// TickerGte Filter greater than or equal to the value.
+	TickerGte *string `form:"ticker.gte,omitempty" json:"ticker.gte,omitempty"`
+
+	// TickerLt Filter less than the value.
+	TickerLt *string `form:"ticker.lt,omitempty" json:"ticker.lt,omitempty"`
+
+	// TickerLte Filter less than or equal to the value.
+	TickerLte *string `form:"ticker.lte,omitempty" json:"ticker.lte,omitempty"`
+
+	// BenzingaCallId The unique identifier used by Benzinga for the conference call.
+	BenzingaCallId *string `form:"benzinga_call_id,omitempty" json:"benzinga_call_id,omitempty"`
+
+	// BenzingaCallIdAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+	BenzingaCallIdAnyOf *string `form:"benzinga_call_id.any_of,omitempty" json:"benzinga_call_id.any_of,omitempty"`
+
+	// BenzingaCallIdGt Filter greater than the value.
+	BenzingaCallIdGt *string `form:"benzinga_call_id.gt,omitempty" json:"benzinga_call_id.gt,omitempty"`
+
+	// BenzingaCallIdGte Filter greater than or equal to the value.
+	BenzingaCallIdGte *string `form:"benzinga_call_id.gte,omitempty" json:"benzinga_call_id.gte,omitempty"`
+
+	// BenzingaCallIdLt Filter less than the value.
+	BenzingaCallIdLt *string `form:"benzinga_call_id.lt,omitempty" json:"benzinga_call_id.lt,omitempty"`
+
+	// BenzingaCallIdLte Filter less than or equal to the value.
+	BenzingaCallIdLte *string `form:"benzinga_call_id.lte,omitempty" json:"benzinga_call_id.lte,omitempty"`
+
+	// Status The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+	Status *GetBenzingaV1CallsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// StatusAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+	StatusAnyOf *GetBenzingaV1CallsParamsStatusAnyOf `form:"status.any_of,omitempty" json:"status.any_of,omitempty"`
+
+	// StartTime The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	StartTime *string `form:"start_time,omitempty" json:"start_time,omitempty"`
+
+	// StartTimeGt Filter greater than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	StartTimeGt *string `form:"start_time.gt,omitempty" json:"start_time.gt,omitempty"`
+
+	// StartTimeGte Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	StartTimeGte *string `form:"start_time.gte,omitempty" json:"start_time.gte,omitempty"`
+
+	// StartTimeLt Filter less than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	StartTimeLt *string `form:"start_time.lt,omitempty" json:"start_time.lt,omitempty"`
+
+	// StartTimeLte Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	StartTimeLte *string `form:"start_time.lte,omitempty" json:"start_time.lte,omitempty"`
+
+	// LastUpdated The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call from Benzinga. A newer version of the call has a later value; delivering the same version again keeps its original time. Benzinga's own update time is not this value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	LastUpdated *string `form:"last_updated,omitempty" json:"last_updated,omitempty"`
+
+	// LastUpdatedGt Filter greater than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	LastUpdatedGt *string `form:"last_updated.gt,omitempty" json:"last_updated.gt,omitempty"`
+
+	// LastUpdatedGte Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	LastUpdatedGte *string `form:"last_updated.gte,omitempty" json:"last_updated.gte,omitempty"`
+
+	// LastUpdatedLt Filter less than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	LastUpdatedLt *string `form:"last_updated.lt,omitempty" json:"last_updated.lt,omitempty"`
+
+	// LastUpdatedLte Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	LastUpdatedLte *string `form:"last_updated.lte,omitempty" json:"last_updated.lte,omitempty"`
+
+	// FiscalYear The fiscal year the call covers. Value must be an integer.
+	FiscalYear *int64 `form:"fiscal_year,omitempty" json:"fiscal_year,omitempty"`
+
+	// FiscalYearGt Filter greater than the value. Value must be an integer.
+	FiscalYearGt *int64 `form:"fiscal_year.gt,omitempty" json:"fiscal_year.gt,omitempty"`
+
+	// FiscalYearGte Filter greater than or equal to the value. Value must be an integer.
+	FiscalYearGte *int64 `form:"fiscal_year.gte,omitempty" json:"fiscal_year.gte,omitempty"`
+
+	// FiscalYearLt Filter less than the value. Value must be an integer.
+	FiscalYearLt *int64 `form:"fiscal_year.lt,omitempty" json:"fiscal_year.lt,omitempty"`
+
+	// FiscalYearLte Filter less than or equal to the value. Value must be an integer.
+	FiscalYearLte *int64 `form:"fiscal_year.lte,omitempty" json:"fiscal_year.lte,omitempty"`
+
+	// FiscalPeriod The fiscal period the call covers.
+	FiscalPeriod *string `form:"fiscal_period,omitempty" json:"fiscal_period,omitempty"`
+
+	// FiscalPeriodAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+	FiscalPeriodAnyOf *string `form:"fiscal_period.any_of,omitempty" json:"fiscal_period.any_of,omitempty"`
+
+	// FiscalPeriodGt Filter greater than the value.
+	FiscalPeriodGt *string `form:"fiscal_period.gt,omitempty" json:"fiscal_period.gt,omitempty"`
+
+	// FiscalPeriodGte Filter greater than or equal to the value.
+	FiscalPeriodGte *string `form:"fiscal_period.gte,omitempty" json:"fiscal_period.gte,omitempty"`
+
+	// FiscalPeriodLt Filter less than the value.
+	FiscalPeriodLt *string `form:"fiscal_period.lt,omitempty" json:"fiscal_period.lt,omitempty"`
+
+	// FiscalPeriodLte Filter less than or equal to the value.
+	FiscalPeriodLte *string `form:"fiscal_period.lte,omitempty" json:"fiscal_period.lte,omitempty"`
+
+	// Limit Limit the maximum number of results returned. Defaults to '100' if not specified. The maximum allowed limit is '1000'.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sort A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'start_time' if not specified. The sort order defaults to 'desc' if not specified.
+	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
+}
+
+// GetBenzingaV1CallsParamsStatus defines parameters for GetBenzingaV1Calls.
+type GetBenzingaV1CallsParamsStatus string
+
+// GetBenzingaV1CallsParamsStatusAnyOf defines parameters for GetBenzingaV1Calls.
+type GetBenzingaV1CallsParamsStatusAnyOf string
+
 // GetBenzingaV1ConsensusRatingsTickerParams defines parameters for GetBenzingaV1ConsensusRatingsTicker.
 type GetBenzingaV1ConsensusRatingsTickerParams struct {
 	// Date The date range to aggregate analyst ratings over. For example, date.gte=2024-10-01 and date.lt=2025-01-01 for ratings published in Q4 2024. By default, all ratings are aggregated regardless of date.
@@ -2122,6 +2290,144 @@ type GetBenzingaV1RatingsParams struct {
 	// Sort A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'last_updated' if not specified. The sort order defaults to 'desc' if not specified.
 	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
 }
+
+// GetBenzingaV1TranscriptsParams defines parameters for GetBenzingaV1Transcripts.
+type GetBenzingaV1TranscriptsParams struct {
+	// Ticker The stock ticker symbol for the company associated with the conference call.
+	Ticker *string `form:"ticker,omitempty" json:"ticker,omitempty"`
+
+	// TickerAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+	TickerAnyOf *string `form:"ticker.any_of,omitempty" json:"ticker.any_of,omitempty"`
+
+	// TickerGt Filter greater than the value.
+	TickerGt *string `form:"ticker.gt,omitempty" json:"ticker.gt,omitempty"`
+
+	// TickerGte Filter greater than or equal to the value.
+	TickerGte *string `form:"ticker.gte,omitempty" json:"ticker.gte,omitempty"`
+
+	// TickerLt Filter less than the value.
+	TickerLt *string `form:"ticker.lt,omitempty" json:"ticker.lt,omitempty"`
+
+	// TickerLte Filter less than or equal to the value.
+	TickerLte *string `form:"ticker.lte,omitempty" json:"ticker.lte,omitempty"`
+
+	// BenzingaCallId The unique identifier used by Benzinga for the conference call.
+	BenzingaCallId *string `form:"benzinga_call_id,omitempty" json:"benzinga_call_id,omitempty"`
+
+	// BenzingaCallIdAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+	BenzingaCallIdAnyOf *string `form:"benzinga_call_id.any_of,omitempty" json:"benzinga_call_id.any_of,omitempty"`
+
+	// BenzingaCallIdGt Filter greater than the value.
+	BenzingaCallIdGt *string `form:"benzinga_call_id.gt,omitempty" json:"benzinga_call_id.gt,omitempty"`
+
+	// BenzingaCallIdGte Filter greater than or equal to the value.
+	BenzingaCallIdGte *string `form:"benzinga_call_id.gte,omitempty" json:"benzinga_call_id.gte,omitempty"`
+
+	// BenzingaCallIdLt Filter less than the value.
+	BenzingaCallIdLt *string `form:"benzinga_call_id.lt,omitempty" json:"benzinga_call_id.lt,omitempty"`
+
+	// BenzingaCallIdLte Filter less than or equal to the value.
+	BenzingaCallIdLte *string `form:"benzinga_call_id.lte,omitempty" json:"benzinga_call_id.lte,omitempty"`
+
+	// TranscriptionMode The mode of transcription. Possible values: live (transcribed in real time during the call), non_live (transcribed from the recording after the call ended), or null.
+	TranscriptionMode *string `form:"transcription_mode,omitempty" json:"transcription_mode,omitempty"`
+
+	// TranscriptionModeAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+	TranscriptionModeAnyOf *string `form:"transcription_mode.any_of,omitempty" json:"transcription_mode.any_of,omitempty"`
+
+	// TranscriptionModeGt Filter greater than the value.
+	TranscriptionModeGt *string `form:"transcription_mode.gt,omitempty" json:"transcription_mode.gt,omitempty"`
+
+	// TranscriptionModeGte Filter greater than or equal to the value.
+	TranscriptionModeGte *string `form:"transcription_mode.gte,omitempty" json:"transcription_mode.gte,omitempty"`
+
+	// TranscriptionModeLt Filter less than the value.
+	TranscriptionModeLt *string `form:"transcription_mode.lt,omitempty" json:"transcription_mode.lt,omitempty"`
+
+	// TranscriptionModeLte Filter less than or equal to the value.
+	TranscriptionModeLte *string `form:"transcription_mode.lte,omitempty" json:"transcription_mode.lte,omitempty"`
+
+	// Status The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+	Status *GetBenzingaV1TranscriptsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// StatusAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+	StatusAnyOf *GetBenzingaV1TranscriptsParamsStatusAnyOf `form:"status.any_of,omitempty" json:"status.any_of,omitempty"`
+
+	// StartTime The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	StartTime *string `form:"start_time,omitempty" json:"start_time,omitempty"`
+
+	// StartTimeGt Filter greater than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	StartTimeGt *string `form:"start_time.gt,omitempty" json:"start_time.gt,omitempty"`
+
+	// StartTimeGte Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	StartTimeGte *string `form:"start_time.gte,omitempty" json:"start_time.gte,omitempty"`
+
+	// StartTimeLt Filter less than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	StartTimeLt *string `form:"start_time.lt,omitempty" json:"start_time.lt,omitempty"`
+
+	// StartTimeLte Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	StartTimeLte *string `form:"start_time.lte,omitempty" json:"start_time.lte,omitempty"`
+
+	// LastUpdated The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call's transcripts from Benzinga. A newer version (a growing live transcript, a final transcript, a correction) has a later value; delivering the same version again keeps its original time. Benzinga's own update time is not this value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	LastUpdated *string `form:"last_updated,omitempty" json:"last_updated,omitempty"`
+
+	// LastUpdatedGt Filter greater than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	LastUpdatedGt *string `form:"last_updated.gt,omitempty" json:"last_updated.gt,omitempty"`
+
+	// LastUpdatedGte Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	LastUpdatedGte *string `form:"last_updated.gte,omitempty" json:"last_updated.gte,omitempty"`
+
+	// LastUpdatedLt Filter less than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	LastUpdatedLt *string `form:"last_updated.lt,omitempty" json:"last_updated.lt,omitempty"`
+
+	// LastUpdatedLte Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+	LastUpdatedLte *string `form:"last_updated.lte,omitempty" json:"last_updated.lte,omitempty"`
+
+	// FiscalYear The fiscal year the call covers. Value must be an integer.
+	FiscalYear *int64 `form:"fiscal_year,omitempty" json:"fiscal_year,omitempty"`
+
+	// FiscalYearGt Filter greater than the value. Value must be an integer.
+	FiscalYearGt *int64 `form:"fiscal_year.gt,omitempty" json:"fiscal_year.gt,omitempty"`
+
+	// FiscalYearGte Filter greater than or equal to the value. Value must be an integer.
+	FiscalYearGte *int64 `form:"fiscal_year.gte,omitempty" json:"fiscal_year.gte,omitempty"`
+
+	// FiscalYearLt Filter less than the value. Value must be an integer.
+	FiscalYearLt *int64 `form:"fiscal_year.lt,omitempty" json:"fiscal_year.lt,omitempty"`
+
+	// FiscalYearLte Filter less than or equal to the value. Value must be an integer.
+	FiscalYearLte *int64 `form:"fiscal_year.lte,omitempty" json:"fiscal_year.lte,omitempty"`
+
+	// FiscalPeriod The fiscal period the call covers.
+	FiscalPeriod *string `form:"fiscal_period,omitempty" json:"fiscal_period,omitempty"`
+
+	// FiscalPeriodAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+	FiscalPeriodAnyOf *string `form:"fiscal_period.any_of,omitempty" json:"fiscal_period.any_of,omitempty"`
+
+	// FiscalPeriodGt Filter greater than the value.
+	FiscalPeriodGt *string `form:"fiscal_period.gt,omitempty" json:"fiscal_period.gt,omitempty"`
+
+	// FiscalPeriodGte Filter greater than or equal to the value.
+	FiscalPeriodGte *string `form:"fiscal_period.gte,omitempty" json:"fiscal_period.gte,omitempty"`
+
+	// FiscalPeriodLt Filter less than the value.
+	FiscalPeriodLt *string `form:"fiscal_period.lt,omitempty" json:"fiscal_period.lt,omitempty"`
+
+	// FiscalPeriodLte Filter less than or equal to the value.
+	FiscalPeriodLte *string `form:"fiscal_period.lte,omitempty" json:"fiscal_period.lte,omitempty"`
+
+	// Limit Limit the maximum number of results returned. Defaults to '10' if not specified. The maximum allowed limit is '100'.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sort A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'start_time' if not specified. The sort order defaults to 'desc' if not specified.
+	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
+}
+
+// GetBenzingaV1TranscriptsParamsStatus defines parameters for GetBenzingaV1Transcripts.
+type GetBenzingaV1TranscriptsParamsStatus string
+
+// GetBenzingaV1TranscriptsParamsStatusAnyOf defines parameters for GetBenzingaV1Transcripts.
+type GetBenzingaV1TranscriptsParamsStatusAnyOf string
 
 // GetBenzingaV2NewsParams defines parameters for GetBenzingaV2News.
 type GetBenzingaV2NewsParams struct {
@@ -8371,6 +8677,9 @@ type ClientInterface interface {
 	// GetBenzingaV1BullsBearsSay request
 	GetBenzingaV1BullsBearsSay(ctx context.Context, params *GetBenzingaV1BullsBearsSayParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetBenzingaV1Calls request
+	GetBenzingaV1Calls(ctx context.Context, params *GetBenzingaV1CallsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetBenzingaV1ConsensusRatingsTicker request
 	GetBenzingaV1ConsensusRatingsTicker(ctx context.Context, ticker string, params *GetBenzingaV1ConsensusRatingsTickerParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -8385,6 +8694,9 @@ type ClientInterface interface {
 
 	// GetBenzingaV1Ratings request
 	GetBenzingaV1Ratings(ctx context.Context, params *GetBenzingaV1RatingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetBenzingaV1Transcripts request
+	GetBenzingaV1Transcripts(ctx context.Context, params *GetBenzingaV1TranscriptsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBenzingaV2News request
 	GetBenzingaV2News(ctx context.Context, params *GetBenzingaV2NewsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8858,6 +9170,18 @@ func (c *Client) GetBenzingaV1BullsBearsSay(ctx context.Context, params *GetBenz
 	return c.Client.Do(req)
 }
 
+func (c *Client) GetBenzingaV1Calls(ctx context.Context, params *GetBenzingaV1CallsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetBenzingaV1CallsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) GetBenzingaV1ConsensusRatingsTicker(ctx context.Context, ticker string, params *GetBenzingaV1ConsensusRatingsTickerParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetBenzingaV1ConsensusRatingsTickerRequest(c.Server, ticker, params)
 	if err != nil {
@@ -8908,6 +9232,18 @@ func (c *Client) GetBenzingaV1Guidance(ctx context.Context, params *GetBenzingaV
 
 func (c *Client) GetBenzingaV1Ratings(ctx context.Context, params *GetBenzingaV1RatingsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetBenzingaV1RatingsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetBenzingaV1Transcripts(ctx context.Context, params *GetBenzingaV1TranscriptsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetBenzingaV1TranscriptsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -12165,6 +12501,631 @@ func NewGetBenzingaV1BullsBearsSayRequest(server string, params *GetBenzingaV1Bu
 	return req, nil
 }
 
+// NewGetBenzingaV1CallsRequest generates requests for GetBenzingaV1Calls
+func NewGetBenzingaV1CallsRequest(server string, params *GetBenzingaV1CallsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/benzinga/v1/calls")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Ticker != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ticker", runtime.ParamLocationQuery, *params.Ticker); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TickerAnyOf != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ticker.any_of", runtime.ParamLocationQuery, *params.TickerAnyOf); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TickerGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ticker.gt", runtime.ParamLocationQuery, *params.TickerGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TickerGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ticker.gte", runtime.ParamLocationQuery, *params.TickerGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TickerLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ticker.lt", runtime.ParamLocationQuery, *params.TickerLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TickerLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ticker.lte", runtime.ParamLocationQuery, *params.TickerLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.BenzingaCallId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_call_id", runtime.ParamLocationQuery, *params.BenzingaCallId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.BenzingaCallIdAnyOf != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_call_id.any_of", runtime.ParamLocationQuery, *params.BenzingaCallIdAnyOf); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.BenzingaCallIdGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_call_id.gt", runtime.ParamLocationQuery, *params.BenzingaCallIdGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.BenzingaCallIdGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_call_id.gte", runtime.ParamLocationQuery, *params.BenzingaCallIdGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.BenzingaCallIdLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_call_id.lt", runtime.ParamLocationQuery, *params.BenzingaCallIdLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.BenzingaCallIdLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_call_id.lte", runtime.ParamLocationQuery, *params.BenzingaCallIdLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "status", runtime.ParamLocationQuery, *params.Status); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.StatusAnyOf != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "status.any_of", runtime.ParamLocationQuery, *params.StatusAnyOf); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.StartTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "start_time", runtime.ParamLocationQuery, *params.StartTime); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.StartTimeGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "start_time.gt", runtime.ParamLocationQuery, *params.StartTimeGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.StartTimeGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "start_time.gte", runtime.ParamLocationQuery, *params.StartTimeGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.StartTimeLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "start_time.lt", runtime.ParamLocationQuery, *params.StartTimeLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.StartTimeLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "start_time.lte", runtime.ParamLocationQuery, *params.StartTimeLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.LastUpdated != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "last_updated", runtime.ParamLocationQuery, *params.LastUpdated); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.LastUpdatedGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "last_updated.gt", runtime.ParamLocationQuery, *params.LastUpdatedGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.LastUpdatedGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "last_updated.gte", runtime.ParamLocationQuery, *params.LastUpdatedGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.LastUpdatedLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "last_updated.lt", runtime.ParamLocationQuery, *params.LastUpdatedLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.LastUpdatedLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "last_updated.lte", runtime.ParamLocationQuery, *params.LastUpdatedLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalYear != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_year", runtime.ParamLocationQuery, *params.FiscalYear); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalYearGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_year.gt", runtime.ParamLocationQuery, *params.FiscalYearGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalYearGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_year.gte", runtime.ParamLocationQuery, *params.FiscalYearGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalYearLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_year.lt", runtime.ParamLocationQuery, *params.FiscalYearLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalYearLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_year.lte", runtime.ParamLocationQuery, *params.FiscalYearLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalPeriod != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_period", runtime.ParamLocationQuery, *params.FiscalPeriod); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalPeriodAnyOf != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_period.any_of", runtime.ParamLocationQuery, *params.FiscalPeriodAnyOf); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalPeriodGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_period.gt", runtime.ParamLocationQuery, *params.FiscalPeriodGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalPeriodGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_period.gte", runtime.ParamLocationQuery, *params.FiscalPeriodGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalPeriodLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_period.lt", runtime.ParamLocationQuery, *params.FiscalPeriodLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalPeriodLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_period.lte", runtime.ParamLocationQuery, *params.FiscalPeriodLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "limit", runtime.ParamLocationQuery, *params.Limit); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "sort", runtime.ParamLocationQuery, *params.Sort); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetBenzingaV1ConsensusRatingsTickerRequest generates requests for GetBenzingaV1ConsensusRatingsTicker
 func NewGetBenzingaV1ConsensusRatingsTickerRequest(server string, ticker string, params *GetBenzingaV1ConsensusRatingsTickerParams) (*http.Request, error) {
 	var err error
@@ -14985,6 +15946,727 @@ func NewGetBenzingaV1RatingsRequest(server string, params *GetBenzingaV1RatingsP
 		if params.BenzingaFirmIdLte != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_firm_id.lte", runtime.ParamLocationQuery, *params.BenzingaFirmIdLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "limit", runtime.ParamLocationQuery, *params.Limit); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "sort", runtime.ParamLocationQuery, *params.Sort); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetBenzingaV1TranscriptsRequest generates requests for GetBenzingaV1Transcripts
+func NewGetBenzingaV1TranscriptsRequest(server string, params *GetBenzingaV1TranscriptsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/benzinga/v1/transcripts")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Ticker != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ticker", runtime.ParamLocationQuery, *params.Ticker); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TickerAnyOf != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ticker.any_of", runtime.ParamLocationQuery, *params.TickerAnyOf); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TickerGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ticker.gt", runtime.ParamLocationQuery, *params.TickerGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TickerGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ticker.gte", runtime.ParamLocationQuery, *params.TickerGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TickerLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ticker.lt", runtime.ParamLocationQuery, *params.TickerLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TickerLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ticker.lte", runtime.ParamLocationQuery, *params.TickerLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.BenzingaCallId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_call_id", runtime.ParamLocationQuery, *params.BenzingaCallId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.BenzingaCallIdAnyOf != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_call_id.any_of", runtime.ParamLocationQuery, *params.BenzingaCallIdAnyOf); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.BenzingaCallIdGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_call_id.gt", runtime.ParamLocationQuery, *params.BenzingaCallIdGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.BenzingaCallIdGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_call_id.gte", runtime.ParamLocationQuery, *params.BenzingaCallIdGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.BenzingaCallIdLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_call_id.lt", runtime.ParamLocationQuery, *params.BenzingaCallIdLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.BenzingaCallIdLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "benzinga_call_id.lte", runtime.ParamLocationQuery, *params.BenzingaCallIdLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TranscriptionMode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "transcription_mode", runtime.ParamLocationQuery, *params.TranscriptionMode); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TranscriptionModeAnyOf != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "transcription_mode.any_of", runtime.ParamLocationQuery, *params.TranscriptionModeAnyOf); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TranscriptionModeGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "transcription_mode.gt", runtime.ParamLocationQuery, *params.TranscriptionModeGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TranscriptionModeGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "transcription_mode.gte", runtime.ParamLocationQuery, *params.TranscriptionModeGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TranscriptionModeLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "transcription_mode.lt", runtime.ParamLocationQuery, *params.TranscriptionModeLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TranscriptionModeLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "transcription_mode.lte", runtime.ParamLocationQuery, *params.TranscriptionModeLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "status", runtime.ParamLocationQuery, *params.Status); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.StatusAnyOf != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "status.any_of", runtime.ParamLocationQuery, *params.StatusAnyOf); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.StartTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "start_time", runtime.ParamLocationQuery, *params.StartTime); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.StartTimeGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "start_time.gt", runtime.ParamLocationQuery, *params.StartTimeGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.StartTimeGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "start_time.gte", runtime.ParamLocationQuery, *params.StartTimeGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.StartTimeLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "start_time.lt", runtime.ParamLocationQuery, *params.StartTimeLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.StartTimeLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "start_time.lte", runtime.ParamLocationQuery, *params.StartTimeLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.LastUpdated != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "last_updated", runtime.ParamLocationQuery, *params.LastUpdated); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.LastUpdatedGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "last_updated.gt", runtime.ParamLocationQuery, *params.LastUpdatedGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.LastUpdatedGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "last_updated.gte", runtime.ParamLocationQuery, *params.LastUpdatedGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.LastUpdatedLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "last_updated.lt", runtime.ParamLocationQuery, *params.LastUpdatedLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.LastUpdatedLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "last_updated.lte", runtime.ParamLocationQuery, *params.LastUpdatedLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalYear != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_year", runtime.ParamLocationQuery, *params.FiscalYear); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalYearGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_year.gt", runtime.ParamLocationQuery, *params.FiscalYearGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalYearGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_year.gte", runtime.ParamLocationQuery, *params.FiscalYearGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalYearLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_year.lt", runtime.ParamLocationQuery, *params.FiscalYearLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalYearLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_year.lte", runtime.ParamLocationQuery, *params.FiscalYearLte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalPeriod != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_period", runtime.ParamLocationQuery, *params.FiscalPeriod); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalPeriodAnyOf != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_period.any_of", runtime.ParamLocationQuery, *params.FiscalPeriodAnyOf); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalPeriodGt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_period.gt", runtime.ParamLocationQuery, *params.FiscalPeriodGt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalPeriodGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_period.gte", runtime.ParamLocationQuery, *params.FiscalPeriodGte); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalPeriodLt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_period.lt", runtime.ParamLocationQuery, *params.FiscalPeriodLt); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.FiscalPeriodLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "fiscal_period.lte", runtime.ParamLocationQuery, *params.FiscalPeriodLte); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -48137,6 +49819,9 @@ type ClientWithResponsesInterface interface {
 	// GetBenzingaV1BullsBearsSayWithResponse request
 	GetBenzingaV1BullsBearsSayWithResponse(ctx context.Context, params *GetBenzingaV1BullsBearsSayParams, reqEditors ...RequestEditorFn) (*GetBenzingaV1BullsBearsSayResponse, error)
 
+	// GetBenzingaV1CallsWithResponse request
+	GetBenzingaV1CallsWithResponse(ctx context.Context, params *GetBenzingaV1CallsParams, reqEditors ...RequestEditorFn) (*GetBenzingaV1CallsResponse, error)
+
 	// GetBenzingaV1ConsensusRatingsTickerWithResponse request
 	GetBenzingaV1ConsensusRatingsTickerWithResponse(ctx context.Context, ticker string, params *GetBenzingaV1ConsensusRatingsTickerParams, reqEditors ...RequestEditorFn) (*GetBenzingaV1ConsensusRatingsTickerResponse, error)
 
@@ -48151,6 +49836,9 @@ type ClientWithResponsesInterface interface {
 
 	// GetBenzingaV1RatingsWithResponse request
 	GetBenzingaV1RatingsWithResponse(ctx context.Context, params *GetBenzingaV1RatingsParams, reqEditors ...RequestEditorFn) (*GetBenzingaV1RatingsResponse, error)
+
+	// GetBenzingaV1TranscriptsWithResponse request
+	GetBenzingaV1TranscriptsWithResponse(ctx context.Context, params *GetBenzingaV1TranscriptsParams, reqEditors ...RequestEditorFn) (*GetBenzingaV1TranscriptsResponse, error)
 
 	// GetBenzingaV2NewsWithResponse request
 	GetBenzingaV2NewsWithResponse(ctx context.Context, params *GetBenzingaV2NewsParams, reqEditors ...RequestEditorFn) (*GetBenzingaV2NewsResponse, error)
@@ -48810,6 +50498,100 @@ func (r GetBenzingaV1BullsBearsSayResponse) StatusCode() int {
 	return 0
 }
 
+type GetBenzingaV1CallsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		// NextUrl If present, this value can be used to fetch the next page.
+		NextUrl *string `json:"next_url,omitempty"`
+
+		// RequestId A request id assigned by the server.
+		RequestId string `json:"request_id"`
+
+		// Results The results for this request.
+		Results []struct {
+			// BenzingaCallId The unique identifier used by Benzinga for the conference call.
+			BenzingaCallId string `json:"benzinga_call_id"`
+
+			// CallTitle The title of the conference call or earnings event.
+			CallTitle *string `json:"call_title,omitempty"`
+
+			// CompanyName The name of the company holding the conference call.
+			CompanyName *string `json:"company_name,omitempty"`
+
+			// Created The timestamp (formatted as an ISO 8601 timestamp) when Benzinga created the call record.
+			Created *time.Time `json:"created,omitempty"`
+
+			// Description Additional descriptive information about the conference call.
+			Description *string `json:"description,omitempty"`
+
+			// Duration The duration of the conference call in minutes.
+			Duration *int64 `json:"duration,omitempty"`
+
+			// EndTime The timestamp (formatted as an ISO 8601 timestamp) when the conference call ended, or null while it has not ended.
+			EndTime *time.Time `json:"end_time,omitempty"`
+
+			// Exchange The exchange where the company's stock is listed.
+			Exchange *string `json:"exchange,omitempty"`
+
+			// FiscalPeriod The fiscal period the call covers.
+			FiscalPeriod *string `json:"fiscal_period,omitempty"`
+
+			// FiscalYear The fiscal year the call covers.
+			FiscalYear *int64 `json:"fiscal_year,omitempty"`
+
+			// Headline A concise headline or summary describing the key themes and outcomes of the conference call.
+			Headline *string `json:"headline,omitempty"`
+
+			// LastUpdated The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call from Benzinga. A newer version of the call has a later value; delivering the same version again keeps its original time. Benzinga's own update time is not this value.
+			LastUpdated time.Time `json:"last_updated"`
+
+			// StartTime The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call.
+			StartTime *time.Time `json:"start_time,omitempty"`
+
+			// Status The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+			Status *string `json:"status,omitempty"`
+
+			// Ticker The stock ticker symbol for the company associated with the conference call.
+			Ticker *string `json:"ticker,omitempty"`
+
+			// WebcastUrl The URL to the live webcast or recording of the conference call.
+			WebcastUrl *string `json:"webcast_url,omitempty"`
+		} `json:"results"`
+
+		// Status The status of this request's response.
+		Status GetBenzingaV1Calls200Status `json:"status"`
+	}
+	JSON400 *struct {
+		// Error A message describing the source of the error.
+		Error string `json:"error"`
+
+		// RequestId A request id assigned by the server.
+		RequestId string `json:"request_id"`
+
+		// Status The status of this request's response.
+		Status GetBenzingaV1Calls400Status `json:"status"`
+	}
+}
+type GetBenzingaV1Calls200Status string
+type GetBenzingaV1Calls400Status string
+
+// Status returns HTTPResponse.Status
+func (r GetBenzingaV1CallsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetBenzingaV1CallsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type GetBenzingaV1ConsensusRatingsTickerResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -49304,6 +51086,126 @@ func (r GetBenzingaV1RatingsResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r GetBenzingaV1RatingsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetBenzingaV1TranscriptsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		// NextUrl If present, this value can be used to fetch the next page.
+		NextUrl *string `json:"next_url,omitempty"`
+
+		// RequestId A request id assigned by the server.
+		RequestId string `json:"request_id"`
+
+		// Results The results for this request.
+		Results []struct {
+			// BenzingaCallId The unique identifier used by Benzinga for the conference call.
+			BenzingaCallId string `json:"benzinga_call_id"`
+
+			// BenzingaTranscriptId The identifier used by Benzinga for the transcript of this call.
+			BenzingaTranscriptId *string `json:"benzinga_transcript_id,omitempty"`
+
+			// CallTitle The title of the conference call or earnings event.
+			CallTitle *string `json:"call_title,omitempty"`
+
+			// CompanyName The name of the company holding the conference call.
+			CompanyName *string `json:"company_name,omitempty"`
+
+			// ConfidenceScore The confidence score of the transcription, ranging from 0 to 1.
+			ConfidenceScore *float64 `json:"confidence_score,omitempty"`
+
+			// Created The timestamp (formatted as an ISO 8601 timestamp) when Benzinga created the call record.
+			Created *time.Time `json:"created,omitempty"`
+
+			// Description Additional descriptive information about the conference call.
+			Description *string `json:"description,omitempty"`
+
+			// Duration The duration of the conference call in minutes.
+			Duration *int64 `json:"duration,omitempty"`
+
+			// EndTime The timestamp (formatted as an ISO 8601 timestamp) when the conference call ended, or null while it has not ended.
+			EndTime *time.Time `json:"end_time,omitempty"`
+
+			// Exchange The exchange where the company's stock is listed.
+			Exchange *string `json:"exchange,omitempty"`
+
+			// FiscalPeriod The fiscal period the call covers.
+			FiscalPeriod *string `json:"fiscal_period,omitempty"`
+
+			// FiscalYear The fiscal year the call covers.
+			FiscalYear *int64 `json:"fiscal_year,omitempty"`
+
+			// Headline A concise headline or summary describing the key themes and outcomes of the conference call.
+			Headline *string `json:"headline,omitempty"`
+
+			// Language The language code of the transcript (e.g., en-US for US English).
+			Language *string `json:"language,omitempty"`
+
+			// LastUpdated The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call's transcripts from Benzinga. A newer version (a growing live transcript, a final transcript, a correction) has a later value; delivering the same version again keeps its original time. Benzinga's own update time is not this value.
+			LastUpdated time.Time `json:"last_updated"`
+
+			// Segments The transcript's segments as Benzinga delivers them, in Benzinga's order, or null when Benzinga sends none. Each segment has segment_id (Benzinga's identifier of the segment within the transcript), speaker (empty for live transcripts), start_time and end_time (offsets in milliseconds as strings, exactly as Benzinga sends them, and can be negative; a live transcript uses the same clock as start_offset_ms and end_offset_ms in live-transcripts for the same call, while a non-live transcript is timed from its own recording, so its offsets are not comparable with live ones), confidence (the transcription confidence of the segment, 0 to 1), text, and sentiment (always 0 for live transcripts, which are not scored).
+			Segments *[]struct {
+				Confidence *float64 `json:"confidence,omitempty"`
+				EndTime    *string  `json:"end_time,omitempty"`
+				SegmentId  *int64   `json:"segment_id,omitempty"`
+				Sentiment  *float64 `json:"sentiment,omitempty"`
+				Speaker    *string  `json:"speaker,omitempty"`
+				StartTime  *string  `json:"start_time,omitempty"`
+				Text       *string  `json:"text,omitempty"`
+			} `json:"segments,omitempty"`
+
+			// StartTime The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call.
+			StartTime *time.Time `json:"start_time,omitempty"`
+
+			// Status The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+			Status *string `json:"status,omitempty"`
+
+			// Ticker The stock ticker symbol for the company associated with the conference call.
+			Ticker *string `json:"ticker,omitempty"`
+
+			// TranscriptText The full text of the transcript, or null when the call has no transcript yet.
+			TranscriptText *string `json:"transcript_text,omitempty"`
+
+			// TranscriptionMode The mode of transcription. Possible values: live (transcribed in real time during the call), non_live (transcribed from the recording after the call ended), or null.
+			TranscriptionMode *string `json:"transcription_mode,omitempty"`
+
+			// WebcastUrl The URL to the live webcast or recording of the conference call.
+			WebcastUrl *string `json:"webcast_url,omitempty"`
+		} `json:"results"`
+
+		// Status The status of this request's response.
+		Status GetBenzingaV1Transcripts200Status `json:"status"`
+	}
+	JSON400 *struct {
+		// Error A message describing the source of the error.
+		Error string `json:"error"`
+
+		// RequestId A request id assigned by the server.
+		RequestId string `json:"request_id"`
+
+		// Status The status of this request's response.
+		Status GetBenzingaV1Transcripts400Status `json:"status"`
+	}
+}
+type GetBenzingaV1Transcripts200Status string
+type GetBenzingaV1Transcripts400Status string
+
+// Status returns HTTPResponse.Status
+func (r GetBenzingaV1TranscriptsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetBenzingaV1TranscriptsResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -62669,6 +64571,15 @@ func (c *ClientWithResponses) GetBenzingaV1BullsBearsSayWithResponse(ctx context
 	return ParseGetBenzingaV1BullsBearsSayResponse(rsp)
 }
 
+// GetBenzingaV1CallsWithResponse request returning *GetBenzingaV1CallsResponse
+func (c *ClientWithResponses) GetBenzingaV1CallsWithResponse(ctx context.Context, params *GetBenzingaV1CallsParams, reqEditors ...RequestEditorFn) (*GetBenzingaV1CallsResponse, error) {
+	rsp, err := c.GetBenzingaV1Calls(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetBenzingaV1CallsResponse(rsp)
+}
+
 // GetBenzingaV1ConsensusRatingsTickerWithResponse request returning *GetBenzingaV1ConsensusRatingsTickerResponse
 func (c *ClientWithResponses) GetBenzingaV1ConsensusRatingsTickerWithResponse(ctx context.Context, ticker string, params *GetBenzingaV1ConsensusRatingsTickerParams, reqEditors ...RequestEditorFn) (*GetBenzingaV1ConsensusRatingsTickerResponse, error) {
 	rsp, err := c.GetBenzingaV1ConsensusRatingsTicker(ctx, ticker, params, reqEditors...)
@@ -62712,6 +64623,15 @@ func (c *ClientWithResponses) GetBenzingaV1RatingsWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseGetBenzingaV1RatingsResponse(rsp)
+}
+
+// GetBenzingaV1TranscriptsWithResponse request returning *GetBenzingaV1TranscriptsResponse
+func (c *ClientWithResponses) GetBenzingaV1TranscriptsWithResponse(ctx context.Context, params *GetBenzingaV1TranscriptsParams, reqEditors ...RequestEditorFn) (*GetBenzingaV1TranscriptsResponse, error) {
+	rsp, err := c.GetBenzingaV1Transcripts(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetBenzingaV1TranscriptsResponse(rsp)
 }
 
 // GetBenzingaV2NewsWithResponse request returning *GetBenzingaV2NewsResponse
@@ -64274,6 +66194,111 @@ func ParseGetBenzingaV1BullsBearsSayResponse(rsp *http.Response) (*GetBenzingaV1
 	return response, nil
 }
 
+// ParseGetBenzingaV1CallsResponse parses an HTTP response from a GetBenzingaV1CallsWithResponse call
+func ParseGetBenzingaV1CallsResponse(rsp *http.Response) (*GetBenzingaV1CallsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBenzingaV1CallsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// NextUrl If present, this value can be used to fetch the next page.
+			NextUrl *string `json:"next_url,omitempty"`
+
+			// RequestId A request id assigned by the server.
+			RequestId string `json:"request_id"`
+
+			// Results The results for this request.
+			Results []struct {
+				// BenzingaCallId The unique identifier used by Benzinga for the conference call.
+				BenzingaCallId string `json:"benzinga_call_id"`
+
+				// CallTitle The title of the conference call or earnings event.
+				CallTitle *string `json:"call_title,omitempty"`
+
+				// CompanyName The name of the company holding the conference call.
+				CompanyName *string `json:"company_name,omitempty"`
+
+				// Created The timestamp (formatted as an ISO 8601 timestamp) when Benzinga created the call record.
+				Created *time.Time `json:"created,omitempty"`
+
+				// Description Additional descriptive information about the conference call.
+				Description *string `json:"description,omitempty"`
+
+				// Duration The duration of the conference call in minutes.
+				Duration *int64 `json:"duration,omitempty"`
+
+				// EndTime The timestamp (formatted as an ISO 8601 timestamp) when the conference call ended, or null while it has not ended.
+				EndTime *time.Time `json:"end_time,omitempty"`
+
+				// Exchange The exchange where the company's stock is listed.
+				Exchange *string `json:"exchange,omitempty"`
+
+				// FiscalPeriod The fiscal period the call covers.
+				FiscalPeriod *string `json:"fiscal_period,omitempty"`
+
+				// FiscalYear The fiscal year the call covers.
+				FiscalYear *int64 `json:"fiscal_year,omitempty"`
+
+				// Headline A concise headline or summary describing the key themes and outcomes of the conference call.
+				Headline *string `json:"headline,omitempty"`
+
+				// LastUpdated The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call from Benzinga. A newer version of the call has a later value; delivering the same version again keeps its original time. Benzinga's own update time is not this value.
+				LastUpdated time.Time `json:"last_updated"`
+
+				// StartTime The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call.
+				StartTime *time.Time `json:"start_time,omitempty"`
+
+				// Status The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+				Status *string `json:"status,omitempty"`
+
+				// Ticker The stock ticker symbol for the company associated with the conference call.
+				Ticker *string `json:"ticker,omitempty"`
+
+				// WebcastUrl The URL to the live webcast or recording of the conference call.
+				WebcastUrl *string `json:"webcast_url,omitempty"`
+			} `json:"results"`
+
+			// Status The status of this request's response.
+			Status GetBenzingaV1Calls200Status `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			// Error A message describing the source of the error.
+			Error string `json:"error"`
+
+			// RequestId A request id assigned by the server.
+			RequestId string `json:"request_id"`
+
+			// Status The status of this request's response.
+			Status GetBenzingaV1Calls400Status `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case rsp.StatusCode == 200:
+		// Content-type (application/vnd.apache.arrow.file) unsupported
+
+	}
+
+	return response, nil
+}
+
 // ParseGetBenzingaV1ConsensusRatingsTickerResponse parses an HTTP response from a GetBenzingaV1ConsensusRatingsTickerWithResponse call
 func ParseGetBenzingaV1ConsensusRatingsTickerResponse(rsp *http.Response) (*GetBenzingaV1ConsensusRatingsTickerResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -64815,6 +66840,137 @@ func ParseGetBenzingaV1RatingsResponse(rsp *http.Response) (*GetBenzingaV1Rating
 
 			// Status The status of this request's response.
 			Status GetBenzingaV1Ratings400Status `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case rsp.StatusCode == 200:
+		// Content-type (application/vnd.apache.arrow.file) unsupported
+
+	}
+
+	return response, nil
+}
+
+// ParseGetBenzingaV1TranscriptsResponse parses an HTTP response from a GetBenzingaV1TranscriptsWithResponse call
+func ParseGetBenzingaV1TranscriptsResponse(rsp *http.Response) (*GetBenzingaV1TranscriptsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBenzingaV1TranscriptsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// NextUrl If present, this value can be used to fetch the next page.
+			NextUrl *string `json:"next_url,omitempty"`
+
+			// RequestId A request id assigned by the server.
+			RequestId string `json:"request_id"`
+
+			// Results The results for this request.
+			Results []struct {
+				// BenzingaCallId The unique identifier used by Benzinga for the conference call.
+				BenzingaCallId string `json:"benzinga_call_id"`
+
+				// BenzingaTranscriptId The identifier used by Benzinga for the transcript of this call.
+				BenzingaTranscriptId *string `json:"benzinga_transcript_id,omitempty"`
+
+				// CallTitle The title of the conference call or earnings event.
+				CallTitle *string `json:"call_title,omitempty"`
+
+				// CompanyName The name of the company holding the conference call.
+				CompanyName *string `json:"company_name,omitempty"`
+
+				// ConfidenceScore The confidence score of the transcription, ranging from 0 to 1.
+				ConfidenceScore *float64 `json:"confidence_score,omitempty"`
+
+				// Created The timestamp (formatted as an ISO 8601 timestamp) when Benzinga created the call record.
+				Created *time.Time `json:"created,omitempty"`
+
+				// Description Additional descriptive information about the conference call.
+				Description *string `json:"description,omitempty"`
+
+				// Duration The duration of the conference call in minutes.
+				Duration *int64 `json:"duration,omitempty"`
+
+				// EndTime The timestamp (formatted as an ISO 8601 timestamp) when the conference call ended, or null while it has not ended.
+				EndTime *time.Time `json:"end_time,omitempty"`
+
+				// Exchange The exchange where the company's stock is listed.
+				Exchange *string `json:"exchange,omitempty"`
+
+				// FiscalPeriod The fiscal period the call covers.
+				FiscalPeriod *string `json:"fiscal_period,omitempty"`
+
+				// FiscalYear The fiscal year the call covers.
+				FiscalYear *int64 `json:"fiscal_year,omitempty"`
+
+				// Headline A concise headline or summary describing the key themes and outcomes of the conference call.
+				Headline *string `json:"headline,omitempty"`
+
+				// Language The language code of the transcript (e.g., en-US for US English).
+				Language *string `json:"language,omitempty"`
+
+				// LastUpdated The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call's transcripts from Benzinga. A newer version (a growing live transcript, a final transcript, a correction) has a later value; delivering the same version again keeps its original time. Benzinga's own update time is not this value.
+				LastUpdated time.Time `json:"last_updated"`
+
+				// Segments The transcript's segments as Benzinga delivers them, in Benzinga's order, or null when Benzinga sends none. Each segment has segment_id (Benzinga's identifier of the segment within the transcript), speaker (empty for live transcripts), start_time and end_time (offsets in milliseconds as strings, exactly as Benzinga sends them, and can be negative; a live transcript uses the same clock as start_offset_ms and end_offset_ms in live-transcripts for the same call, while a non-live transcript is timed from its own recording, so its offsets are not comparable with live ones), confidence (the transcription confidence of the segment, 0 to 1), text, and sentiment (always 0 for live transcripts, which are not scored).
+				Segments *[]struct {
+					Confidence *float64 `json:"confidence,omitempty"`
+					EndTime    *string  `json:"end_time,omitempty"`
+					SegmentId  *int64   `json:"segment_id,omitempty"`
+					Sentiment  *float64 `json:"sentiment,omitempty"`
+					Speaker    *string  `json:"speaker,omitempty"`
+					StartTime  *string  `json:"start_time,omitempty"`
+					Text       *string  `json:"text,omitempty"`
+				} `json:"segments,omitempty"`
+
+				// StartTime The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call.
+				StartTime *time.Time `json:"start_time,omitempty"`
+
+				// Status The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+				Status *string `json:"status,omitempty"`
+
+				// Ticker The stock ticker symbol for the company associated with the conference call.
+				Ticker *string `json:"ticker,omitempty"`
+
+				// TranscriptText The full text of the transcript, or null when the call has no transcript yet.
+				TranscriptText *string `json:"transcript_text,omitempty"`
+
+				// TranscriptionMode The mode of transcription. Possible values: live (transcribed in real time during the call), non_live (transcribed from the recording after the call ended), or null.
+				TranscriptionMode *string `json:"transcription_mode,omitempty"`
+
+				// WebcastUrl The URL to the live webcast or recording of the conference call.
+				WebcastUrl *string `json:"webcast_url,omitempty"`
+			} `json:"results"`
+
+			// Status The status of this request's response.
+			Status GetBenzingaV1Transcripts200Status `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			// Error A message describing the source of the error.
+			Error string `json:"error"`
+
+			// RequestId A request id assigned by the server.
+			RequestId string `json:"request_id"`
+
+			// Status The status of this request's response.
+			Status GetBenzingaV1Transcripts400Status `json:"status"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
