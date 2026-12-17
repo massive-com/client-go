@@ -7565,6 +7565,15 @@ type GetGroupedForexAggregatesParams struct {
 	Adjusted *bool `form:"adjusted,omitempty" json:"adjusted,omitempty"`
 }
 
+// GetV2AggsGroupedLocaleUsMarketIndicesDateParams defines parameters for GetV2AggsGroupedLocaleUsMarketIndicesDate.
+type GetV2AggsGroupedLocaleUsMarketIndicesDateParams struct {
+	// Sort A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'ticker' if not specified. The sort order defaults to 'asc' if not specified.
+	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Limit Limit the maximum number of results returned. Defaults to '50000' if not specified. The maximum allowed limit is '50000'.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
 // GetGroupedStocksAggregatesParams defines parameters for GetGroupedStocksAggregates.
 type GetGroupedStocksAggregatesParams struct {
 	// Adjusted Whether or not the results are adjusted for splits.  By default, results are adjusted.
@@ -9052,6 +9061,9 @@ type ClientInterface interface {
 	// GetGroupedForexAggregates request
 	GetGroupedForexAggregates(ctx context.Context, date string, params *GetGroupedForexAggregatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetV2AggsGroupedLocaleUsMarketIndicesDate request
+	GetV2AggsGroupedLocaleUsMarketIndicesDate(ctx context.Context, date string, params *GetV2AggsGroupedLocaleUsMarketIndicesDateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetGroupedStocksAggregates request
 	GetGroupedStocksAggregates(ctx context.Context, date string, params *GetGroupedStocksAggregatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -10483,6 +10495,18 @@ func (c *Client) GetGroupedCryptoAggregates(ctx context.Context, date string, pa
 
 func (c *Client) GetGroupedForexAggregates(ctx context.Context, date string, params *GetGroupedForexAggregatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGroupedForexAggregatesRequest(c.Server, date, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetV2AggsGroupedLocaleUsMarketIndicesDate(ctx context.Context, date string, params *GetV2AggsGroupedLocaleUsMarketIndicesDateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetV2AggsGroupedLocaleUsMarketIndicesDateRequest(c.Server, date, params)
 	if err != nil {
 		return nil, err
 	}
@@ -44442,6 +44466,78 @@ func NewGetGroupedForexAggregatesRequest(server string, date string, params *Get
 	return req, nil
 }
 
+// NewGetV2AggsGroupedLocaleUsMarketIndicesDateRequest generates requests for GetV2AggsGroupedLocaleUsMarketIndicesDate
+func NewGetV2AggsGroupedLocaleUsMarketIndicesDateRequest(server string, date string, params *GetV2AggsGroupedLocaleUsMarketIndicesDateParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "date", runtime.ParamLocationPath, date)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/aggs/grouped/locale/us/market/indices/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "sort", runtime.ParamLocationQuery, *params.Sort); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "limit", runtime.ParamLocationQuery, *params.Limit); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetGroupedStocksAggregatesRequest generates requests for GetGroupedStocksAggregates
 func NewGetGroupedStocksAggregatesRequest(server string, date string, params *GetGroupedStocksAggregatesParams) (*http.Request, error) {
 	var err error
@@ -50545,6 +50641,9 @@ type ClientWithResponsesInterface interface {
 
 	// GetGroupedForexAggregatesWithResponse request
 	GetGroupedForexAggregatesWithResponse(ctx context.Context, date string, params *GetGroupedForexAggregatesParams, reqEditors ...RequestEditorFn) (*GetGroupedForexAggregatesResponse, error)
+
+	// GetV2AggsGroupedLocaleUsMarketIndicesDateWithResponse request
+	GetV2AggsGroupedLocaleUsMarketIndicesDateWithResponse(ctx context.Context, date string, params *GetV2AggsGroupedLocaleUsMarketIndicesDateParams, reqEditors ...RequestEditorFn) (*GetV2AggsGroupedLocaleUsMarketIndicesDateResponse, error)
 
 	// GetGroupedStocksAggregatesWithResponse request
 	GetGroupedStocksAggregatesWithResponse(ctx context.Context, date string, params *GetGroupedStocksAggregatesParams, reqEditors ...RequestEditorFn) (*GetGroupedStocksAggregatesResponse, error)
@@ -60073,6 +60172,85 @@ func (r GetGroupedForexAggregatesResponse) StatusCode() int {
 	return 0
 }
 
+type GetV2AggsGroupedLocaleUsMarketIndicesDateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		// Adjusted Whether or not this response was adjusted for splits.
+		Adjusted bool `json:"adjusted"`
+
+		// Count The number of results. Omitted when there are none.
+		Count *int `json:"count,omitempty"`
+
+		// NextUrl If present, this value can be used to fetch the next page.
+		NextUrl *string `json:"next_url,omitempty"`
+
+		// QueryCount The number of aggregates used to generate the response.
+		QueryCount int `json:"queryCount"`
+
+		// RequestId A request id assigned by the server.
+		RequestId string `json:"request_id"`
+
+		// Results The results for this request. Omitted when there are none.
+		Results *[]struct {
+			// T The exchange symbol that this index is traded under.
+			Ticker string `json:"T"`
+
+			// C The close value for the index in the given time period.
+			C *float64 `json:"c,omitempty"`
+
+			// H The highest value for the index in the given time period.
+			H *float64 `json:"h,omitempty"`
+
+			// L The lowest value for the index in the given time period.
+			L *float64 `json:"l,omitempty"`
+
+			// O The open value for the index in the given time period.
+			O *float64 `json:"o,omitempty"`
+
+			// T The Unix millisecond timestamp for the end of the aggregate window (16:00 America/New_York on the trading date).
+			Timestamp int64 `json:"t"`
+
+			// V The trading volume for the index in the given time period. Always 0 for indices.
+			V int64 `json:"v"`
+		} `json:"results,omitempty"`
+
+		// ResultsCount The total number of results for this request.
+		ResultsCount int `json:"resultsCount"`
+
+		// Status The status of this request's response. DELAYED when the results are delayed by your plan.
+		Status GetV2AggsGroupedLocaleUsMarketIndicesDate200Status `json:"status"`
+	}
+	JSON400 *struct {
+		// Error A message describing the source of the error.
+		Error string `json:"error"`
+
+		// RequestId A request id assigned by the server.
+		RequestId string `json:"request_id"`
+
+		// Status The status of this request's response.
+		Status GetV2AggsGroupedLocaleUsMarketIndicesDate400Status `json:"status"`
+	}
+}
+type GetV2AggsGroupedLocaleUsMarketIndicesDate200Status string
+type GetV2AggsGroupedLocaleUsMarketIndicesDate400Status string
+
+// Status returns HTTPResponse.Status
+func (r GetV2AggsGroupedLocaleUsMarketIndicesDateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetV2AggsGroupedLocaleUsMarketIndicesDateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type GetGroupedStocksAggregatesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -66049,6 +66227,15 @@ func (c *ClientWithResponses) GetGroupedForexAggregatesWithResponse(ctx context.
 		return nil, err
 	}
 	return ParseGetGroupedForexAggregatesResponse(rsp)
+}
+
+// GetV2AggsGroupedLocaleUsMarketIndicesDateWithResponse request returning *GetV2AggsGroupedLocaleUsMarketIndicesDateResponse
+func (c *ClientWithResponses) GetV2AggsGroupedLocaleUsMarketIndicesDateWithResponse(ctx context.Context, date string, params *GetV2AggsGroupedLocaleUsMarketIndicesDateParams, reqEditors ...RequestEditorFn) (*GetV2AggsGroupedLocaleUsMarketIndicesDateResponse, error) {
+	rsp, err := c.GetV2AggsGroupedLocaleUsMarketIndicesDate(ctx, date, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetV2AggsGroupedLocaleUsMarketIndicesDateResponse(rsp)
 }
 
 // GetGroupedStocksAggregatesWithResponse request returning *GetGroupedStocksAggregatesResponse
@@ -76877,6 +77064,96 @@ func ParseGetGroupedForexAggregatesResponse(rsp *http.Response) (*GetGroupedFore
 
 	case rsp.StatusCode == 200:
 		// Content-type (text/csv) unsupported
+
+	}
+
+	return response, nil
+}
+
+// ParseGetV2AggsGroupedLocaleUsMarketIndicesDateResponse parses an HTTP response from a GetV2AggsGroupedLocaleUsMarketIndicesDateWithResponse call
+func ParseGetV2AggsGroupedLocaleUsMarketIndicesDateResponse(rsp *http.Response) (*GetV2AggsGroupedLocaleUsMarketIndicesDateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetV2AggsGroupedLocaleUsMarketIndicesDateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Adjusted Whether or not this response was adjusted for splits.
+			Adjusted bool `json:"adjusted"`
+
+			// Count The number of results. Omitted when there are none.
+			Count *int `json:"count,omitempty"`
+
+			// NextUrl If present, this value can be used to fetch the next page.
+			NextUrl *string `json:"next_url,omitempty"`
+
+			// QueryCount The number of aggregates used to generate the response.
+			QueryCount int `json:"queryCount"`
+
+			// RequestId A request id assigned by the server.
+			RequestId string `json:"request_id"`
+
+			// Results The results for this request. Omitted when there are none.
+			Results *[]struct {
+				// T The exchange symbol that this index is traded under.
+				Ticker string `json:"T"`
+
+				// C The close value for the index in the given time period.
+				C *float64 `json:"c,omitempty"`
+
+				// H The highest value for the index in the given time period.
+				H *float64 `json:"h,omitempty"`
+
+				// L The lowest value for the index in the given time period.
+				L *float64 `json:"l,omitempty"`
+
+				// O The open value for the index in the given time period.
+				O *float64 `json:"o,omitempty"`
+
+				// T The Unix millisecond timestamp for the end of the aggregate window (16:00 America/New_York on the trading date).
+				Timestamp int64 `json:"t"`
+
+				// V The trading volume for the index in the given time period. Always 0 for indices.
+				V int64 `json:"v"`
+			} `json:"results,omitempty"`
+
+			// ResultsCount The total number of results for this request.
+			ResultsCount int `json:"resultsCount"`
+
+			// Status The status of this request's response. DELAYED when the results are delayed by your plan.
+			Status GetV2AggsGroupedLocaleUsMarketIndicesDate200Status `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			// Error A message describing the source of the error.
+			Error string `json:"error"`
+
+			// RequestId A request id assigned by the server.
+			RequestId string `json:"request_id"`
+
+			// Status The status of this request's response.
+			Status GetV2AggsGroupedLocaleUsMarketIndicesDate400Status `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case rsp.StatusCode == 200:
+		// Content-type (application/vnd.apache.arrow.file) unsupported
 
 	}
 
