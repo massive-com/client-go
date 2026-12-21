@@ -5519,7 +5519,7 @@ type GetStocksFinancialsV1RatiosParams struct {
 	// PriceToFreeCashFlowLte Filter less than or equal to the value. Value must be a floating point number.
 	PriceToFreeCashFlowLte *float64 `form:"price_to_free_cash_flow.lte,omitempty" json:"price_to_free_cash_flow.lte,omitempty"`
 
-	// DividendYield Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number.
+	// DividendYield Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number.
 	DividendYield *float64 `form:"dividend_yield,omitempty" json:"dividend_yield,omitempty"`
 
 	// DividendYieldGt Filter greater than the value. Value must be a floating point number.
@@ -56725,7 +56725,7 @@ type GetStocksFinancialsV1RatiosResponse struct {
 			// DebtToEquity Debt-to-equity ratio, calculated as total debt (current debt plus long-term debt) divided by total shareholders' equity, measuring financial leverage.
 			DebtToEquity *float64 `json:"debt_to_equity,omitempty"`
 
-			// DividendYield Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment.
+			// DividendYield Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants.
 			DividendYield *float64 `json:"dividend_yield,omitempty"`
 
 			// EarningsPerShare Earnings per share, calculated as trailing twelve months (TTM) net income available to common shareholders divided by point-in-time shares outstanding as of the price date, assuming all shares of other share classes are converted to this share class. This is not weighted average basic or diluted shares outstanding, so this value will not match the reported basic or diluted EPS on the income statements endpoint.
@@ -73281,7 +73281,7 @@ func ParseGetStocksFinancialsV1RatiosResponse(rsp *http.Response) (*GetStocksFin
 				// DebtToEquity Debt-to-equity ratio, calculated as total debt (current debt plus long-term debt) divided by total shareholders' equity, measuring financial leverage.
 				DebtToEquity *float64 `json:"debt_to_equity,omitempty"`
 
-				// DividendYield Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment.
+				// DividendYield Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants.
 				DividendYield *float64 `json:"dividend_yield,omitempty"`
 
 				// EarningsPerShare Earnings per share, calculated as trailing twelve months (TTM) net income available to common shareholders divided by point-in-time shares outstanding as of the price date, assuming all shares of other share classes are converted to this share class. This is not weighted average basic or diluted shares outstanding, so this value will not match the reported basic or diluted EPS on the income statements endpoint.
