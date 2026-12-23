@@ -4202,7 +4202,7 @@ type GetOptionsV1OpenInterestParams struct {
 	// ExpirationDateLte Filter less than or equal to the value. Value must be formatted 'yyyy-mm-dd'.
 	ExpirationDateLte *string `form:"expiration_date.lte,omitempty" json:"expiration_date.lte,omitempty"`
 
-	// Date The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted 'yyyy-mm-dd'.
+	// Date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted 'yyyy-mm-dd'.
 	Date *string `form:"date,omitempty" json:"date,omitempty"`
 
 	// DateGt Filter greater than the value. Value must be formatted 'yyyy-mm-dd'.
@@ -4250,7 +4250,7 @@ type GetOptionsV1OpenInterestUnderlyingParams struct {
 	// UnderlyingTickerLte Filter less than or equal to the value.
 	UnderlyingTickerLte *string `form:"underlying_ticker.lte,omitempty" json:"underlying_ticker.lte,omitempty"`
 
-	// Date The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted 'yyyy-mm-dd'.
+	// Date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted 'yyyy-mm-dd'.
 	Date *string `form:"date,omitempty" json:"date,omitempty"`
 
 	// DateGt Filter greater than the value. Value must be formatted 'yyyy-mm-dd'.
@@ -5519,7 +5519,7 @@ type GetStocksFinancialsV1RatiosParams struct {
 	// PriceToFreeCashFlowLte Filter less than or equal to the value. Value must be a floating point number.
 	PriceToFreeCashFlowLte *float64 `form:"price_to_free_cash_flow.lte,omitempty" json:"price_to_free_cash_flow.lte,omitempty"`
 
-	// DividendYield Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number.
+	// DividendYield Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number.
 	DividendYield *float64 `form:"dividend_yield,omitempty" json:"dividend_yield,omitempty"`
 
 	// DividendYieldGt Filter greater than the value. Value must be a floating point number.
@@ -54812,7 +54812,7 @@ type GetOptionsV1OpenInterestResponse struct {
 			// ContractType The contract type. Possible values: call, put.
 			ContractType *string `json:"contract_type,omitempty"`
 
-			// Date The trading date the open interest applies to (formatted as YYYY-MM-DD).
+			// Date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session.
 			Date openapi_types.Date `json:"date"`
 
 			// ExpirationDate The date the contract expires (formatted as YYYY-MM-DD).
@@ -54879,7 +54879,7 @@ type GetOptionsV1OpenInterestUnderlyingResponse struct {
 
 		// Results The results for this request.
 		Results []struct {
-			// Date The trading date the open interest applies to (formatted as YYYY-MM-DD).
+			// Date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session.
 			Date openapi_types.Date `json:"date"`
 
 			// OpenInterest Total open interest across every contract on the underlying.
@@ -56725,7 +56725,7 @@ type GetStocksFinancialsV1RatiosResponse struct {
 			// DebtToEquity Debt-to-equity ratio, calculated as total debt (current debt plus long-term debt) divided by total shareholders' equity, measuring financial leverage.
 			DebtToEquity *float64 `json:"debt_to_equity,omitempty"`
 
-			// DividendYield Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment.
+			// DividendYield Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants.
 			DividendYield *float64 `json:"dividend_yield,omitempty"`
 
 			// EarningsPerShare Earnings per share, calculated as trailing twelve months (TTM) net income available to common shareholders divided by point-in-time shares outstanding as of the price date, assuming all shares of other share classes are converted to this share class. This is not weighted average basic or diluted shares outstanding, so this value will not match the reported basic or diluted EPS on the income statements endpoint.
@@ -59808,6 +59808,9 @@ type GetOptionsOpenCloseResponse struct {
 		// Otc Whether or not this aggregate is for an OTC ticker. This field will be left off if false.
 		Otc *bool `json:"otc,omitempty"`
 
+		// OvernightTrading The first price of the ticker symbol in overnight trading.
+		OvernightTrading *float64 `json:"overnightTrading,omitempty"`
+
 		// PreMarket The open price of the ticker symbol in pre-market trading.
 		PreMarket *float64 `json:"preMarket,omitempty"`
 
@@ -59862,6 +59865,9 @@ type GetStocksOpenCloseResponse struct {
 
 		// Otc Whether or not this aggregate is for an OTC ticker. This field will be left off if false.
 		Otc *bool `json:"otc,omitempty"`
+
+		// OvernightTrading The first price of the ticker symbol in overnight trading.
+		OvernightTrading *float64 `json:"overnightTrading,omitempty"`
 
 		// PreMarket The open price of the ticker symbol in pre-market trading.
 		PreMarket *float64 `json:"preMarket,omitempty"`
@@ -71159,7 +71165,7 @@ func ParseGetOptionsV1OpenInterestResponse(rsp *http.Response) (*GetOptionsV1Ope
 				// ContractType The contract type. Possible values: call, put.
 				ContractType *string `json:"contract_type,omitempty"`
 
-				// Date The trading date the open interest applies to (formatted as YYYY-MM-DD).
+				// Date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session.
 				Date openapi_types.Date `json:"date"`
 
 				// ExpirationDate The date the contract expires (formatted as YYYY-MM-DD).
@@ -71237,7 +71243,7 @@ func ParseGetOptionsV1OpenInterestUnderlyingResponse(rsp *http.Response) (*GetOp
 
 			// Results The results for this request.
 			Results []struct {
-				// Date The trading date the open interest applies to (formatted as YYYY-MM-DD).
+				// Date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session.
 				Date openapi_types.Date `json:"date"`
 
 				// OpenInterest Total open interest across every contract on the underlying.
@@ -73281,7 +73287,7 @@ func ParseGetStocksFinancialsV1RatiosResponse(rsp *http.Response) (*GetStocksFin
 				// DebtToEquity Debt-to-equity ratio, calculated as total debt (current debt plus long-term debt) divided by total shareholders' equity, measuring financial leverage.
 				DebtToEquity *float64 `json:"debt_to_equity,omitempty"`
 
-				// DividendYield Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment.
+				// DividendYield Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants.
 				DividendYield *float64 `json:"dividend_yield,omitempty"`
 
 				// EarningsPerShare Earnings per share, calculated as trailing twelve months (TTM) net income available to common shareholders divided by point-in-time shares outstanding as of the price date, assuming all shares of other share classes are converted to this share class. This is not weighted average basic or diluted shares outstanding, so this value will not match the reported basic or diluted EPS on the income statements endpoint.
@@ -76675,6 +76681,9 @@ func ParseGetOptionsOpenCloseResponse(rsp *http.Response) (*GetOptionsOpenCloseR
 			// Otc Whether or not this aggregate is for an OTC ticker. This field will be left off if false.
 			Otc *bool `json:"otc,omitempty"`
 
+			// OvernightTrading The first price of the ticker symbol in overnight trading.
+			OvernightTrading *float64 `json:"overnightTrading,omitempty"`
+
 			// PreMarket The open price of the ticker symbol in pre-market trading.
 			PreMarket *float64 `json:"preMarket,omitempty"`
 
@@ -76736,6 +76745,9 @@ func ParseGetStocksOpenCloseResponse(rsp *http.Response) (*GetStocksOpenCloseRes
 
 			// Otc Whether or not this aggregate is for an OTC ticker. This field will be left off if false.
 			Otc *bool `json:"otc,omitempty"`
+
+			// OvernightTrading The first price of the ticker symbol in overnight trading.
+			OvernightTrading *float64 `json:"overnightTrading,omitempty"`
 
 			// PreMarket The open price of the ticker symbol in pre-market trading.
 			PreMarket *float64 `json:"preMarket,omitempty"`
